@@ -67,13 +67,21 @@
   "releaseTagPattern": "v[0-9]*",
   "pushToProtected": "pr",
   "install": [],
+  "ciInstall": [
+    "bash scripts/install-smoke.sh"
+  ],
+  "ciPython": [
+    "3.10",
+    "3.x"
+  ],
   "setup": [],
   "check": [
     "python3 .claude/gw/scripts/config.py validate",
     "python3 .claude/gw/scripts/md-links.py",
     "python3 .claude/gw/scripts/agent-map.py",
     "python3 .claude/gw/scripts/ci-local.py --validate",
-    "python3 .claude/gw/scripts/handoff.py preflight"
+    "python3 .claude/gw/scripts/handoff.py preflight",
+    "PYTHONPATH=src python3 -B -W error -m unittest discover -s tests -t ."
   ],
   "checkWrapper": "",
   "checkLockWait": 0,
@@ -371,8 +379,25 @@
     "severity": "warn"
   },
   "testMap": {
-    "rules": [],
-    "command": ""
+    "rules": [
+      {
+        "paths": "^src/gvbt/(?P<name>\\w+)\\.py$",
+        "tests": ["tests/test_{name}.py"]
+      },
+      {
+        "paths": "^src/gvbt/locales/",
+        "tests": ["tests/test_texts.py", "tests/test_cli.py"]
+      },
+      {
+        "paths": "^src/gvbt/errors\\.py$",
+        "tests": ["tests/test_config.py", "tests/test_cli.py"]
+      },
+      {
+        "paths": "^tests/test_\\w+\\.py$",
+        "tests": ["{path}"]
+      }
+    ],
+    "command": "PYTHONPATH=src python3 -B -m unittest {files}"
   },
   "plan": [],
   "taskId": "BT-\\d+",
