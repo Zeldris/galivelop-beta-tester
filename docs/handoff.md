@@ -8,10 +8,10 @@
 
 | Campo | Valor |
 |---|---|
-| **Rama** | `claude/bt-4-experimento`, que sale de `version/0.1.0` y vuelve a ella por PR |
-| **Fase / tarea** | `0.1` «Primera ronda»: BT-4 hecha, con Q-11 y Q-12 respondidas y en el DDD (D-24 y D-25); en PR a `version/0.1.0` |
-| **Último punto estable** | BT-4: Playwright MCP sirve y D-14 se queda ([experimento](records/experimento-conductor-web-2026-12-29.md)) |
-| **Siguiente paso** | Fusionar el PR de BT-4 en `version/0.1.0` con el CI en verde. Después, BT-5 en `claude/bt-5-esqueleto`, que sale de `version/0.1.0` |
+| **Rama** | `claude/bt-5-esqueleto`, que sale de `version/0.1.0` y vuelve a ella por PR |
+| **Fase / tarea** | `0.1` «Primera ronda»: BT-5, sin empezar |
+| **Último punto estable** | BT-4 fusionada en `version/0.1.0` (PR 6), con D-24 y D-25 en el DDD |
+| **Siguiente paso** | BT-5: paquete y orden `gvbt`, configuración, textos en español e inglés, tests, y el check y el CI que los corren ([roadmap](roadmap.md)) |
 | **Check** | `python3 .claude/gw/scripts/config.py validate`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/handoff.py preflight`: verde |
 
 ## Para la próxima publicación
