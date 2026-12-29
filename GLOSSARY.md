@@ -27,4 +27,6 @@ mantiene al día (skill `domain-modeling`). El flujo nunca sobrescribe este arch
 
 ## Términos del proyecto
 
+Los define el [DDD, §2](docs/ddd.md#2-lenguaje-del-dominio) mientras sea un borrador; pasan aquí cuando se apruebe.
+
 <!-- **Término**: definición, y dónde vive en el código. -->
