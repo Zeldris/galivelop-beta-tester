@@ -8,5 +8,6 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   un worktree o un contenedor nuevo no lo tiene y lo recibe en `GW_LOCAL_JSON` (el JSON, no la ruta).
 - (2026-12-29) El primer commit de `main` lleva una firma de Claude, anterior a esta regla. Quitarla pide reescribir
   `main`: lo decide la persona.
-- (2026-12-29) Para la `0.1`: comprobar si el probador recibe bien las capturas que devuelve un servidor de navegador
-  (con un archivo de imagen, sí), y repetir la prueba de aislamiento con el modelo elegido.
+- (2026-12-29) Para la `0.1`: medir el gasto en tokens de Playwright MCP y comprobar que arranca en un contenedor sin red
+  en SteamOS.
+- (2026-12-29) Pedir a `galivelop-artifacts` el espacio `gvbt` por `gvsd`, después de BT-3.

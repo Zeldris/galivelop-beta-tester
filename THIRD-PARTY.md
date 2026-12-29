@@ -11,3 +11,5 @@
 | Galivelop-workflow v0.11.0 (`.claude/gw/`, `.claude/skills/`, `.agents/skills/`, `.githooks/`, `.claude/agents/`, `.github/workflows/check.yml`) | <https://github.com/Zeldris/Galivelop-workflow> | Code MIT, content CC BY-NC-SA 4.0 · see the workflow repo's licences |
 | Skills by Matt Pocock (shipped with Galivelop-workflow) | <https://github.com/mattpocock/skills> | MIT · credited in each `SKILL.md` and in the workflow's `CREDITS.md` |
 | Checks and guides of `gw-seo` (shipped with Galivelop-workflow) | see `.claude/skills/gw-seo/LICENSE-claude-seo.txt` | as stated in that file · la que dice ese archivo |
+| Tester rules in `docs/ddd.md` (give-up limits, canaries, stated expectation, ground-truth check), adapted | <https://github.com/x3kcl/process-inspector>, `docs/usability/GOAL-CATALOG.md` | Apache-2.0 |
+| Confusion log and "what worked" rules in `docs/ddd.md`, adapted | <https://github.com/Theycallmeholla/skills>, `fresh-eyes` | MIT |
