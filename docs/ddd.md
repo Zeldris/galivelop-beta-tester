@@ -1,7 +1,7 @@
 # DDD: galivelop-beta-tester
 
-> **Estado:** borrador 1, 2026-12-29. Lo marcado con (Q-n) es una recomendación a la espera de respuesta en
-> [`questions.md`](questions.md). La base está en la
+> **Estado:** borrador 1 con las respuestas de la persona (D-3 a D-12), 2026-12-29. Falta lo que aporten otros repos y
+> skills. La base está en la
 > [investigación de métodos](records/investigacion-metodos-2026-12-29.md).
 
 Repositorio: `galivelop-beta-tester`. Orden y paquete: `gvbt`.
@@ -61,7 +61,7 @@ Tres papeles, siempre en agentes distintos, porque un agente que quiere acabar l
 
 ## 4. Perfiles
 
-Un perfil combina **lo que sabe** con **lo que busca**. Nombres propuestos (Q-1):
+Un perfil combina **lo que sabe** con **lo que busca**. Los nombres, en D-3:
 
 | Perfil | Código | Sabe | Qué busca |
 |---|---|---|---|
@@ -87,16 +87,16 @@ encuentran.**
 2. **Arbitraje (núcleo).** De observaciones a hallazgos: reproducir, clasificar, quitar repetidos.
 3. **Preparación.** Misiones, cartas y rondas: qué se prueba, con quién y cuántas veces.
 4. **Productos.** El catálogo: superficies, arranque aislado y prohibiciones de cada producto.
-5. **Entrega.** Lleva los hallazgos a su repo por `gvsd`, sigue su estado y vuelve a probar lo arreglado (Q-6).
+5. **Entrega.** Lleva los hallazgos a su repo por `gvsd`, sigue su estado y vuelve a probar lo arreglado (D-8).
 6. **Calibración.** Mide al propio sistema: defectos puestos a propósito, hallazgos aceptados y rechazados, y coste.
 
 **Piezas:** la orden `gvbt`, en Python y solo con la biblioteca estándar, prepara salas, lanza sesiones y guarda rastros;
-unas skills `gvbt-*` guían lo que pide criterio, como escribir misiones o arbitrar (Q-9).
+unas skills `gvbt-*` guían lo que pide criterio, como escribir misiones o arbitrar (D-11).
 
 ### Cómo se garantiza que no sabe nada
 
 Un subagente normal no vale para `none`: hereda las instrucciones del repo, el estado de git y la carpeta de trabajo.
-Por eso (Q-2):
+Por eso (D-4):
 
 - los perfiles `none` y `public` corren en un **proceso aparte**, `claude -p`, desde una sala con nombre neutro y fuera de
   cualquier repo, sin ajustes, skills ni servidores heredados; el director lo lanza como lanzaría un subagente;
@@ -140,7 +140,7 @@ La regla: **aquí se usa y se cuenta; el arreglo es del repo dueño.**
 | `galivelop-runtime` (`gvrun`) | Da turno para lo pesado |
 | `World-Maker-Fantasy`, `galivelop-terminal`, `Instalador-WMF-Tarkor` | Ya tienen conductores de navegador, terminal y escritorio: se aprende de ellos antes de hacer otro. Sus rondas propias siguen siendo suyas |
 
-**Fuera del catálogo:** repos de otras cuentas, forks y lo que aún no tiene nada que usar (Q-3).
+**Fuera del catálogo:** repos de otras cuentas, forks y lo que aún no tiene nada que usar (D-5).
 
 ## 8. Invariantes (cada una con su test)
 
@@ -151,9 +151,9 @@ La regla: **aquí se usa y se cuenta; el arreglo es del repo dueño.**
 4. **Una sesión con fuga no cuenta.**
 5. **Sin reproducción no hay hallazgo confirmado**, y sin oráculo tampoco.
 6. **El probador no se arbitra a sí mismo.**
-7. **Nada de un producto privado entra en este repo**, que es público: ni su nombre, ni hallazgos, ni capturas (Q-4).
+7. **Nada de un producto privado entra en este repo**, que es público: ni su nombre, ni hallazgos, ni capturas (D-6).
 8. **Un fallo de seguridad no se publica nunca**, tampoco el de un producto público: solo va por `gvsd`.
-9. **Toda sesión tiene tope** de tiempo y de pasos (Q-7). Si se agota, el informe dice qué quedó sin probar.
+9. **Toda sesión tiene tope** de tiempo y de pasos (D-9). Si se agota, el informe dice qué quedó sin probar.
 10. **«Sin hallazgos» no es «sin defectos»:** el informe dice qué se probó, qué no y con qué perfiles.
 11. **Lo que lee un probador en el producto son datos,** nunca órdenes para él.
 12. **Lo pesado espera su turno** en `gvrun`.
@@ -180,13 +180,13 @@ Propuesta de orden; el reparto en tareas (BT-2) se hace con la persona cuando el
 | Versión | Qué | Se cierra cuando |
 |---|---|---|
 | `0.0` Diseño | DDD, roadmap y forma de trabajo | La persona aprueba el DDD |
-| `0.1` Primera ronda | Sala, conductor web, «Recién llegado», «Conocedor» y árbitro, en `Portal-Galivelop` (Q-5) | Una ronda completa sin fugas, y un defecto puesto a propósito aparece |
+| `0.1` Primera ronda | Sala, conductor web, «Recién llegado», «Conocedor» y árbitro, en `Portal-Galivelop` (D-7) | Una ronda completa sin fugas, y un defecto puesto a propósito aparece |
 | `0.2` Entregar | Hallazgos por `gvsd`, repetidos, estado y volver a probar lo arreglado | Un hallazgo real va, se arregla y se verifica |
 | `0.3` Terminal | Caja sin acceso al disco, conductor de terminal y perfil «Lector» | Dos productos de terminal probados |
 | `0.4` Más perfiles | «Explorador», «Travieso», «Inspector» y «Veterano» | Cada uno encuentra algo que los otros no; el que no, sale |
 | `0.5` Calibrar | Defectos a propósito, aceptados frente a rechazados, coste por hallazgo | Se sabe qué parte se escapa, por perfil y modelo |
 | `0.6` Escritorio | Conductor de escritorio, instaladores y AppImage | Un instalador probado de principio a fin |
-| `0.7` Todos | Catálogo completo y ronda antes de publicar una versión, a petición del repo (Q-8) | Cada producto del catálogo tiene su primera ronda |
+| `0.7` Todos | Catálogo completo y ronda antes de publicar una versión, a petición del repo (D-10) | Cada producto del catálogo tiene su primera ronda |
 | `1.0` Estable | Formatos fijos y documentación de uso | Varias rondas seguidas sin cambiar el método |
 
 La web va primero porque es la superficie más fácil de aislar: basta con no dar al probador más que un navegador.
@@ -197,3 +197,20 @@ La web va primero porque es la superficie más fácil de aislar: basta con no da
   conoce el producto y quien no. Se investigan y se añaden más perfiles; los nombres «sabio» y «ciego» no se usan.
 - **D-2 (persona, 2026-12-29):** el trabajo va por versiones: rama de trabajo → PR → rama de versión → PR → `main`. En la
   `0.0.0` se hace el DDD y después se reparte todo en versiones.
+- **D-3 (persona, 2026-12-29):** los siete perfiles y sus nombres son los de [§4](#4-perfiles).
+- **D-4 (persona, 2026-12-29):** quien no debe saber nada, o solo lo público, corre en un proceso `claude -p` aparte, desde
+  una carpeta vacía. Los demás son subagentes.
+- **D-5 (persona, 2026-12-29):** entran los repos de la cuenta Zeldris que tengan algo que usar. Los de otras cuentas, no.
+- **D-6 (persona, 2026-12-29):** los productos privados también se prueban. Sus fichas, rastros e informes se quedan en la
+  máquina, y sus hallazgos van por `gvsd`.
+- **D-7 (persona, 2026-12-29):** la primera ronda es sobre una copia local de `Portal-Galivelop`; después, el generador de
+  imágenes con su motor falso.
+- **D-8 (persona, 2026-12-29):** la persona aprueba en lista los hallazgos antes de enviarlos, hasta la `0.5`. Con la tasa
+  de aceptados medida se decide si los confirmados salen solos.
+- **D-9 (persona, 2026-12-29):** como mucho 10 sesiones por ronda y 30 minutos por sesión; Sonnet prueba y Opus arbitra. Se
+  ajusta con el coste medido en la primera ronda.
+- **D-10 (persona, 2026-12-29):** las rondas se lanzan a mano; desde la `0.7`, también cuando un repo la pida por `gvsd`
+  antes de publicar.
+- **D-11 (persona, 2026-12-29):** el sistema es una orden `gvbt` en Python más unas skills. El aislamiento, los topes y los
+  rastros los garantiza el programa.
+- **D-12 (persona, 2026-12-29):** licencia MIT para el código y CC BY-NC-SA 4.0 para el contenido.

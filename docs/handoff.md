@@ -9,9 +9,9 @@
 | Campo | Valor |
 |---|---|
 | **Rama** | `claude/bt-1-workflow`, que sale de `version/0.0.0` y vuelve a ella por PR |
-| **Fase / tarea** | `0.0` «Diseño»: BT-1, borrador 1 del DDD escrito, a la espera de las respuestas de la persona |
-| **Último punto estable** | borrador 1 del DDD, con la investigación y diez preguntas, con el check en verde |
-| **Siguiente paso** | recoger las respuestas a Q-1…Q-10 (`docs/questions.md`), pasarlas al DDD como decisiones y escribir el borrador 2 |
+| **Fase / tarea** | `0.0` «Diseño»: BT-1, respuestas de la persona pasadas al DDD (D-3 a D-12); en marcha, la búsqueda de skills, herramientas y piezas propias que reutilizar |
+| **Último punto estable** | respuestas en el DDD y licencias añadidas, con el check en verde |
+| **Siguiente paso** | con la búsqueda de reutilización (skills publicadas, herramientas abiertas, repos propios), escribir el borrador 2 del DDD y presentarlo; si la sesión se cortó, repetir la búsqueda |
 | **Check** | `python3 .claude/gw/scripts/config.py validate`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/handoff.py preflight`: verde |
 
 ## Para la próxima publicación
@@ -20,8 +20,9 @@
 
 ## Hecho (5 últimas)
 
-1. 2026-12-29 — BT-1: borrador 1 del DDD, investigación de métodos y preguntas Q-1 a Q-10.
-2. 2026-12-29 — BT-1: repo público creado y workflow v0.11.0 instalado con `gw-init`.
+1. 2026-12-29 — BT-1: respuestas a Q-1…Q-10 como decisiones, y licencias.
+2. 2026-12-29 — BT-1: borrador 1 del DDD, investigación de métodos y preguntas Q-1 a Q-10.
+3. 2026-12-29 — BT-1: repo público creado y workflow v0.11.0 instalado con `gw-init`.
 
 ## Pendiente
 
