@@ -92,3 +92,17 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: La de los repos hermanos: MIT para el código y CC BY-NC-SA 4.0 para el contenido.
 - Answer: ok
 - Answered: 2026-12-29
+
+## Q-11
+- Refs: BT-4
+- Status: open
+- Asked: 2026-12-29
+- Question: ¿Los perfiles que no conocen el producto ven solo lo visible en pantalla? Con Playwright MCP tal cual ven la página entera de golpe: las tres sesiones pulsaron un enlace del pie sin bajar. (DDD §4, §5 y §9)
+- Recommendation: Sí: solo lo que cabe en la ventana y sin el destino de los enlaces, y baja con la rueda como una persona. En la portada pasa de 35.000 a 3.400 caracteres. Conocedor, Explorador e Inspector siguen pudiendo leer la página entera.
+
+## Q-12
+- Refs: BT-4
+- Status: open
+- Asked: 2026-12-29
+- Question: ¿Las tres repeticiones de una misión llevan rasgos distintos? Con los mismos, las tres sesiones hicieron las mismas seis llamadas. (DDD §4 y §6, D-18)
+- Recommendation: Sí: misma misión, y cada repetición con su experiencia, paciencia y tamaño de pantalla. «2 de 3» pasa a decir en cuántas personas distintas salió; el árbitro sigue repitiendo los pasos exactos.

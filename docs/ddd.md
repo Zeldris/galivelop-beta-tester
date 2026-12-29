@@ -332,7 +332,8 @@ puede medir con un script no se le pregunta a un agente.
 Propuestas en el borrador 2 y aprobadas por la persona el 2026-12-29:
 
 - **D-13:** la sala es un contenedor `podman` sin root y sin salida a la red. El agente se queda fuera y solo tiene la puerta.
-- **D-14:** el conductor web es Playwright MCP, sin las acciones que ejecutan código. No se escribe uno propio.
+- **D-14:** el conductor web es Playwright MCP, sin las acciones que ejecutan código. No se escribe uno propio. Confirmado en BT-4
+  ([experimento](records/experimento-conductor-web-2026-12-29.md)).
 - **D-15:** antes de cada ronda hay un chequeo previo automático, con axe-core, lychee y los errores de consola y de red.
 - **D-16:** toda ronda lleva un canario, y todo éxito se comprueba en el estado real.
 - **D-17:** quien no sabe nada se rinde con los números de [§4](#4-perfiles). Quien conoce el producto tiene 300 acciones por
