@@ -22,14 +22,14 @@ cuántos de cinco defectos puestos a propósito aparecen y cuántas falsas alarm
 
 | Id | Tarea | Estado |
 |---|---|---|
-| BT-4 | Experimento: Playwright MCP en un contenedor sin red en SteamOS, manejado desde fuera por `claude -p`, y su gasto en tokens. Si no sirve, se prueba agent-browser y se cambia D-14 antes de seguir | pendiente |
+| BT-4 | Experimento: Playwright MCP en un contenedor sin red en SteamOS, manejado desde fuera por `claude -p`, y su gasto en tokens. Si no sirve, se prueba agent-browser y se cambia D-14 antes de seguir | hecho (2026-12-29) |
 | BT-5 | Esqueleto: paquete y orden `gvbt`, configuración, textos en español e inglés, tests, y el check y el CI que los corren | pendiente |
 | BT-6 | Formatos JSON con versión: producto, perfil, escenario, método, misión, sesión, rastro, observación, hallazgo y lección | pendiente |
 | BT-7 | Sala: imagen fija, copia del producto, datos ficticios, sin salida a la red, restaurar y borrar | pendiente |
-| BT-8 | Puerta: solo las acciones permitidas, topes, rastro sin datos privados y rechazo del correo de la cuenta | pendiente |
+| BT-8 | Puerta: solo las acciones permitidas y con argumentos permitidos, recorte a lo que se ve (D-24), topes, rastro sin datos privados y rechazo del correo de la cuenta | pendiente |
 | BT-9 | Lanzador: `claude -p` limpio, corte si aparece una herramienta de más, tope de gasto y un agente falso para los tests | pendiente |
 | BT-10 | Ficha de `Portal-Galivelop` y chequeo previo: arranque, enlaces, accesibilidad y errores de consola y de red | pendiente |
-| BT-11 | Perfiles «Recién llegado» y «Conocedor», sus misiones, el canario y el control que busca pistas y fugas | pendiente |
+| BT-11 | Perfiles «Recién llegado» y «Conocedor», los rasgos de experiencia, paciencia y tamaño de pantalla (D-25), sus misiones, el canario y el control que busca pistas y fugas | pendiente |
 | BT-12 | Árbitro: repetir lo grabado, comprobar el estado real, clasificar y separar los fallos de la herramienta | pendiente |
 | BT-13 | Informe de la ronda y skill `gvbt-` que la dirige | pendiente |
 | BT-14 | Medir: cinco defectos distintos en una copia y otra copia limpia | pendiente |
@@ -69,7 +69,7 @@ Los hallazgos llegan a su repo y vuelven. **Se cierra cuando** un hallazgo real 
 
 | Id | Tarea | Estado |
 |---|---|---|
-| BT-27 | Rasgos: idioma, tamaño de pantalla, accesibilidad, experiencia y paciencia | pendiente |
+| BT-27 | Los rasgos que faltan: idioma y accesibilidad | pendiente |
 | BT-28 | Perfil «Explorador», con cartas a partir de lo que ha cambiado entre versiones | pendiente |
 | BT-29 | Perfil «Travieso» | pendiente |
 | BT-30 | Perfil «Inspector», con la lista de tipos de problema adaptada | pendiente |
