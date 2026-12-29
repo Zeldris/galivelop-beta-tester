@@ -12,6 +12,7 @@ import os
 import shlex
 import sys
 from collections.abc import Sequence
+from typing import TextIO
 
 from gvbt import __version__, config
 from gvbt.errors import GvbtError
@@ -89,23 +90,21 @@ def _build_parser(texts: Texts) -> tuple[_Parser, dict[str, _Parser]]:
     return parser, commands.choices
 
 
-def _before_separator(argv: Sequence[str]) -> Sequence[str]:
-    return argv[: argv.index("--")] if "--" in argv else argv
-
-
 def _requested_language(argv: Sequence[str]) -> str | None:
     """The value of the last `--lang`, read before parsing so that usage errors are translated too."""
     value = None
-    arguments = _before_separator(argv)
-    for index, argument in enumerate(arguments):
+    for index, argument in enumerate(argv):
         if argument.startswith("--lang="):
             value = argument.partition("=")[2]
-        elif argument == "--lang" and index + 1 < len(arguments):
-            value = arguments[index + 1]
+        elif argument == "--lang" and index + 1 < len(argv):
+            value = argv[index + 1]
     return value
 
 
 def _parse(parser: _Parser, commands: dict[str, _Parser], argv: Sequence[str]) -> argparse.Namespace:
+    # No command takes positional arguments, and argparse treats `--` differently between versions of Python.
+    if "--" in argv:
+        raise _UsageError("error.invalid_command_line", args=shlex.join(argv))
     try:
         args, unknown = parser.parse_known_args(argv)
     except argparse.ArgumentError as error:
@@ -122,7 +121,7 @@ def _parse(parser: _Parser, commands: dict[str, _Parser], argv: Sequence[str]) -
     return args
 
 
-def _show_config(settings: config.Config, texts: Texts, as_json: bool) -> None:
+def _config_output(settings: config.Config, texts: Texts, as_json: bool) -> str:
     sources = {name: "file" if name in settings.from_file else "default" for name in settings.values}
     if as_json:
         document = {
@@ -130,26 +129,47 @@ def _show_config(settings: config.Config, texts: Texts, as_json: bool) -> None:
             "file": {"path": str(settings.path), "exists": settings.exists},
             "settings": {name: {"value": v, "source": sources[name]} for name, v in settings.values.items()},
         }
-        print(json.dumps(document, indent=2, allow_nan=False))
-        return
-    print(texts("cli.config_home", path=settings.home))
+        return json.dumps(document, indent=2, allow_nan=False) + "\n"
+    lines = [texts("cli.config_home", path=settings.home)]
     if settings.exists:
-        print(texts("cli.config_file", path=settings.path))
+        lines.append(texts("cli.config_file", path=settings.path))
     else:
-        print(texts("cli.config_file_absent", path=settings.path))
+        lines.append(texts("cli.config_file_absent", path=settings.path))
     named = {"file": texts("cli.source_file"), "default": texts("cli.source_default")}
     for name, value in settings.values.items():
         shown = json.dumps(value, ensure_ascii=False)
-        print(texts("cli.setting", name=name, value=shown, source=named[sources[name]]))
+        lines.append(texts("cli.setting", name=name, value=shown, source=named[sources[name]]))
+    return "".join(f"{line}\n" for line in lines)
+
+
+def _discard(stream: TextIO) -> None:
+    """Point a stream that failed at devnull, so that the flush at exit does not fail again."""
+    devnull = os.open(os.devnull, os.O_WRONLY)
+    os.dup2(devnull, stream.fileno())
+    os.close(devnull)
+
+
+def _write(stream: TextIO | None, text: str) -> OSError | None:
+    """The only place that writes: the failure, if any. A stream that is not there (`2>&-`) takes nothing."""
+    if stream is None:
+        return None
+    try:
+        stream.write(text)
+        stream.flush()
+    except OSError as error:
+        _discard(stream)
+        return error
+    return None
 
 
 def _report(error: GvbtError, texts: Texts, as_json: bool) -> None:
     message = texts(error.key, **error.values)
     # One line, whatever a path or an argument holds.
     message = "".join(c if c.isprintable() else c.encode("unicode_escape").decode("ascii") for c in message)
-    print(f"gvbt: {message}", file=sys.stderr)
+    # JSON first: a program reads it even when stderr is broken.
     if as_json:
-        print(json.dumps({"error": {"code": error.key, "message": message}}))
+        _write(sys.stdout, json.dumps({"error": {"code": error.key, "message": message}}) + "\n")
+    _write(sys.stderr, f"gvbt: {message}\n")
 
 
 def _run(argv: list[str]) -> int:
@@ -162,40 +182,37 @@ def _run(argv: list[str]) -> int:
     configured = None if settings is None else settings.values["language"]
     texts = Texts(choose_language(_requested_language(argv), configured))
     parser, commands = _build_parser(texts)
-    as_json = "--json" in _before_separator(argv)
+    as_json = "--json" in argv
     try:
         args = _parse(parser, commands, argv)
         if args.help or (args.command is None and not args.version):
-            commands.get(args.command, parser).print_help()
+            output = commands.get(args.command, parser).format_help()
         elif args.version:
-            print(f"gvbt {__version__}")
+            output = f"gvbt {__version__}\n"
         elif broken is not None:
             raise broken
         else:
-            _show_config(settings, texts, args.json)
+            output = _config_output(settings, texts, args.json)
     except GvbtError as error:
         _report(error, texts, as_json)
         return USAGE_ERROR if isinstance(error, _UsageError) else FAILURE
-    return 0
+    failed = _write(sys.stdout, output)
+    if failed is None:
+        return 0
+    # A pipe that nobody reads (`| head`) is not worth a message.
+    if not isinstance(failed, BrokenPipeError):
+        _report(GvbtError("error.output"), texts, as_json=False)
+    return FAILURE
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run gvbt and return its exit code."""
     argv = sys.argv[1:] if argv is None else list(argv)
     # An output that cannot encode an accent gets it escaped instead of a traceback.
-    for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(errors="backslashreplace")
+    # stderr does this by itself.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     try:
-        code = _run(argv)
-        if sys.stdout is not None:
-            sys.stdout.flush()
+        return _run(argv)
     except KeyboardInterrupt:
         return INTERRUPTED
-    except BrokenPipeError:
-        # Nobody is reading: point stdout elsewhere so that the flush at exit does not fail again.
-        devnull = os.open(os.devnull, os.O_WRONLY)
-        os.dup2(devnull, sys.stdout.fileno())
-        os.close(devnull)
-        return FAILURE
-    return code

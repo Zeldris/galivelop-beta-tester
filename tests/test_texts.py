@@ -76,7 +76,7 @@ class LanguageChoiceTest(unittest.TestCase):
             ("es", "en", {"GVBT_LANG": "en", "LC_ALL": "en_US"}, "es"),
             ("en", "es", {"GVBT_LANG": "es"}, "en"),
             (None, "en", {"GVBT_LANG": "es", "LC_ALL": "en_US"}, "es"),
-            (None, "es", {"GVBT_LANG": "es_ES.UTF-8"}, "es"),
+            (None, "en", {"GVBT_LANG": "es_ES.UTF-8"}, "es"),
             (None, "es", {"LC_ALL": "en_US"}, "es"),
             (None, "es", {"GVBT_LANG": "fr", "LANG": "en_US"}, "es"),
             (None, "es", {"GVBT_LANG": ""}, "es"),

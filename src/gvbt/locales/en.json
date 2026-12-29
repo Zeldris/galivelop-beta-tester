@@ -29,7 +29,10 @@
   "error.config_not_object": "{path} must hold a JSON object",
   "error.config_repeated_key": "{path}: key {name} is repeated",
   "error.config_unknown_key": "{path}: unknown key {name} (keys: {known})",
-  "error.config_not_language": "{path}: key {name} must be \"es\", \"en\" or null",
+  "error.config_not_language": "{path}: key {name} must be null or one of: {choices}",
   "error.config_not_positive_int": "{path}: key {name} must be a whole number of 1 or more",
-  "error.config_not_text": "{path}: key {name} must be a text that is not blank"
+  "error.config_not_text": "{path}: key {name} must be a text that is not blank",
+  "error.no_home": "the user's home folder is unknown: set HOME or GVBT_HOME",
+  "error.output": "cannot write the output",
+  "error.config_not_file": "{path} is not a regular file"
 }

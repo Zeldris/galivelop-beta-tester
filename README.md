@@ -12,15 +12,16 @@ Requiere Python 3.10 o posterior. `gvbt --help` lista las órdenes; `--lang es|e
 ## Configuración
 
 Vive en `config.json`, dentro de `$GVBT_HOME`; si no está definida, de `$XDG_DATA_HOME/gvbt` o `~/.local/share/gvbt`.
-Todas las claves son opcionales; una clave desconocida o un valor no válido es un error.
+Todas las claves son opcionales; `gvbt config` muestra el valor en vigor de cada una. Una clave desconocida o un
+valor no válido es un error.
 
-| Clave | Por defecto | Qué es |
-| --- | --- | --- |
-| `language` | `null` | `es`, `en` o `null` (lo decide el entorno) |
-| `round_sessions` | `10` | sesiones como mucho por ronda |
-| `session_minutes` | `30` | minutos como mucho por sesión |
-| `tester_model` | `"sonnet"` | modelo que prueba |
-| `arbiter_model` | `"opus"` | modelo que arbitra |
+| Clave | Qué es |
+| --- | --- |
+| `language` | `es`, `en` o `null` (lo decide el entorno) |
+| `round_sessions` | sesiones como mucho por ronda |
+| `session_minutes` | minutos como mucho por sesión |
+| `tester_model` | modelo que prueba |
+| `arbiter_model` | modelo que arbitra |
 
 ## Tests
 

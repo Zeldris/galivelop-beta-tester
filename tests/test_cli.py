@@ -109,6 +109,9 @@ class CliTest(unittest.TestCase):
             (["--version=1"], "error.takes_no_value"),
             (["config", "--help=1"], "error.takes_no_value"),
             (["--lang", "fr", "config"], "error.invalid_language"),
+            (["--"], "error.invalid_command_line"),
+            (["--", "config", "--lang", "es"], "error.invalid_command_line"),
+            (["config", "--"], "error.invalid_command_line"),
             (["config", "--lang=fr"], "error.invalid_language"),
         ]
         os.environ["GVBT_LANG"] = "es"
@@ -151,14 +154,45 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("no es JSON válido", err)
 
+    def test_separator_with_a_broken_config(self):
+        self.path.write_text("{", encoding="utf-8")
+        code, out, _ = self.run_cli("--", "config", "--json")
+        self.assertEqual(code, 2)
+        self.assertEqual(json.loads(out)["error"]["code"], "error.invalid_command_line")
+
+    def test_no_home_folder_at_all(self):
+        del os.environ["GVBT_HOME"]
+        with mock.patch.object(Path, "home", side_effect=RuntimeError):
+            self.assertEqual(self.run_cli("--version"), (0, f"gvbt {__version__}\n", ""))
+            self.assertEqual(self.run_cli("--help")[0], 0)
+            code, out, err = self.run_cli("--json", "config")
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(out)["error"]["code"], "error.no_home")
+        self.assertIn("set HOME or GVBT_HOME", err)
+
+    def test_without_stderr_the_json_stays_clean(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), mock.patch.object(sys, "stderr", None):
+            code = main(["--json", "nope"])
+        self.assertEqual(code, 2)
+        self.assertEqual(json.loads(out.getvalue())["error"]["code"], "error.unknown_command")
+
     def test_ctrl_c(self):
         with mock.patch("gvbt.config.load", side_effect=KeyboardInterrupt):
             self.assertEqual(self.run_cli("config"), (130, "", ""))
 
-    def run_process(self, *argv, **kwargs):
-        environ = {"GVBT_HOME": str(self.home), "PYTHONPATH": SOURCES}
+    def run_process(self, *argv, env=None, **kwargs):
+        environ = {"GVBT_HOME": str(self.home), "PYTHONPATH": SOURCES, **(env or {})}
+        kwargs.setdefault("stderr", subprocess.PIPE)
         return subprocess.run([sys.executable, "-B", "-m", "gvbt", *argv], env=environ, cwd=self.home,
-                              stderr=subprocess.PIPE, text=True, timeout=60, **kwargs)
+                              text=True, timeout=60, **kwargs)
+
+    def closed_pipe(self):
+        """The writing end of a pipe that nobody reads."""
+        read, write = os.pipe()
+        os.close(read)
+        self.addCleanup(os.close, write)
+        return write
 
     def test_as_a_module(self):
         done = self.run_process("--version", stdout=subprocess.PIPE)
@@ -167,14 +201,39 @@ class CliTest(unittest.TestCase):
     def test_closed_output_pipe(self):
         for argv in (["config"], ["config", "--json"], ["--help"]):
             with self.subTest(argv=argv):
-                read, write = os.pipe()
-                os.close(read)
-                try:
-                    done = self.run_process(*argv, stdout=write)
-                finally:
-                    os.close(write)
-                self.assertEqual(done.stderr, "")
-                self.assertIn(done.returncode, (0, 1))
+                done = self.run_process(*argv, stdout=self.closed_pipe())
+                self.assertEqual((done.returncode, done.stderr), (1, ""))
+
+    def test_closed_error_pipe(self):
+        done = self.run_process("--json", "nope", stdout=subprocess.PIPE, stderr=self.closed_pipe())
+        self.assertEqual(done.returncode, 2)
+        self.assertEqual(json.loads(done.stdout)["error"]["code"], "error.unknown_command")
+        done = self.run_process("nope", stdout=subprocess.PIPE, stderr=self.closed_pipe())
+        self.assertEqual((done.returncode, done.stdout), (2, ""))
+
+    @unittest.skipUnless(os.path.exists("/dev/full"), "needs /dev/full")
+    def test_full_disk(self):
+        with open("/dev/full", "w") as full:
+            for argv in (["config"], ["config", "--json"], ["--help"], ["--version"]):
+                with self.subTest(argv=argv):
+                    done = self.run_process(*argv, stdout=full)
+                    self.assertEqual((done.returncode, done.stderr), (1, "gvbt: cannot write the output\n"))
+            done = self.run_process("--json", "nope", stdout=full)
+            self.assertEqual(done.returncode, 2)
+            self.assertRegex(done.stderr, r"^gvbt: unknown command in: .*\n$")
+
+    def test_an_output_that_cannot_encode_accents(self):
+        done = self.run_process("--lang", "es", "config", env={"PYTHONIOENCODING": "ascii"}, stdout=subprocess.PIPE)
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        self.assertIn("Archivo de configuraci\\xf3n: ", done.stdout)
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "needs FIFOs")
+    def test_a_fifo_as_config_does_not_block(self):
+        os.mkfifo(self.path)
+        done = self.run_process("--version", stdout=subprocess.PIPE)
+        self.assertEqual((done.returncode, done.stdout), (0, f"gvbt {__version__}\n"))
+        done = self.run_process("config", stdout=subprocess.PIPE)
+        self.assertEqual((done.returncode, done.stderr), (1, f"gvbt: {self.path} is not a regular file\n"))
 
 
 if __name__ == "__main__":

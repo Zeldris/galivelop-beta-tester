@@ -29,7 +29,10 @@
   "error.config_not_object": "{path} debe contener un objeto JSON",
   "error.config_repeated_key": "{path}: la clave {name} está repetida",
   "error.config_unknown_key": "{path}: clave desconocida {name} (claves: {known})",
-  "error.config_not_language": "{path}: la clave {name} debe ser \"es\", \"en\" o null",
+  "error.config_not_language": "{path}: la clave {name} debe ser null o uno de estos: {choices}",
   "error.config_not_positive_int": "{path}: la clave {name} debe ser un número entero mayor o igual que 1",
-  "error.config_not_text": "{path}: la clave {name} debe ser un texto no vacío"
+  "error.config_not_text": "{path}: la clave {name} debe ser un texto no vacío",
+  "error.no_home": "no se sabe cuál es la carpeta personal: define HOME o GVBT_HOME",
+  "error.output": "no se puede escribir la salida",
+  "error.config_not_file": "{path} no es un archivo normal"
 }

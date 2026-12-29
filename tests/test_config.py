@@ -1,9 +1,11 @@
 """Home folder and configuration file. Every test gets its own environment and temporary folder."""
 
 import os
+import signal
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from gvbt import config
 from gvbt.errors import GvbtError
@@ -32,6 +34,12 @@ class HomeFolderTest(unittest.TestCase):
         for environ, expected in cases:
             with self.subTest(environ=environ):
                 self.assertEqual(config.home_folder(environ), expected)
+
+    def test_no_home_folder_at_all(self):
+        # What Path.home() does without HOME for a user that has no passwd entry.
+        with mock.patch.object(Path, "home", side_effect=RuntimeError), self.assertRaises(GvbtError) as caught:
+            config.home_folder({})
+        self.assertEqual(caught.exception.key, "error.no_home")
 
 
 class LoadTest(unittest.TestCase):
@@ -125,6 +133,22 @@ class LoadTest(unittest.TestCase):
     def test_a_file_in_place_of_the_home_folder(self):
         self.home.write_text("")
         self.assert_fails("error.config_unreadable")
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "needs FIFOs")
+    def test_a_fifo_in_its_place(self):
+        self.home.mkdir()
+        os.mkfifo(self.path)
+
+        def late(*_):
+            raise TimeoutError("reading the FIFO blocked")
+
+        self.addCleanup(signal.signal, signal.SIGALRM, signal.signal(signal.SIGALRM, late))
+        self.addCleanup(signal.alarm, 0)
+        signal.alarm(10)
+        self.assert_fails("error.config_not_file")
+
+    def test_the_languages_of_the_message_are_the_supported_ones(self):
+        self.assert_fails("error.config_not_language", '{"language": "fr"}', choices=", ".join(SUPPORTED))
 
     def test_a_link_to_nothing(self):
         self.home.mkdir()
