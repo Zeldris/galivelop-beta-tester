@@ -47,4 +47,7 @@ Vienen del [DDD, §2](docs/ddd.md#2-lenguaje-del-dominio), que manda si algo no 
 - **Resultado** (`Outcome`): Cómo acabó la misión: `completed`, `struggled`, `failed` o `blocked` (falló la sala, no el producto).
 - **Chequeo previo** (`Precheck`): Comprobaciones automáticas antes de la ronda, sin gastar en agentes.
 - **Canario** (`Canary`): Misión imposible a propósito: quien dice haberla cumplido se lo ha inventado.
+- **Escenario** (`Scenario`): Tipo de producto y cualidad que se examina: un juego, la velocidad, la anonimización…
+- **Método** (`Method`): Todo lo que decide cómo se prueba, con número de versión: instrucciones, reglas, herramientas, topes y modelo.
+- **Lección** (`Lesson`): Algo aprendido en una ronda, con la sesión que lo demuestra. Es del método o de un producto.
 - **Fuga** (`Leak`): El probador supo algo que su conocimiento no permite. Invalida la sesión.

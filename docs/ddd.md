@@ -1,6 +1,6 @@
 # DDD: galivelop-beta-tester
 
-> **Estado:** aprobado por la persona el 2026-12-29. Un cambio de diseño se apunta en [Decisiones](#decisiones). Se basa en
+> **Estado:** aprobado por la persona el 2026-12-29; D-21 a D-23, con [§11](#11-cómo-mejora-con-cada-ronda), están propuestas y sin aprobar. Un cambio de diseño se apunta en [Decisiones](#decisiones). Se basa en
 > dos investigaciones:
 > [métodos](records/investigacion-metodos-2026-12-29.md) y
 > [reutilización](records/investigacion-reutilizacion-2026-12-29.md).
@@ -50,6 +50,9 @@ calidad de los modelos de IA.
 | Resultado | `Outcome` | Cómo acabó la misión: `completed`, `struggled`, `failed` o `blocked` (falló la sala, no el producto) |
 | Chequeo previo | `Precheck` | Comprobaciones automáticas antes de la ronda, sin gastar en agentes |
 | Canario | `Canary` | Misión imposible a propósito: quien dice haberla cumplido se lo ha inventado |
+| Escenario | `Scenario` | Tipo de producto y cualidad que se examina: un juego, la velocidad, la anonimización… Trae sus reglas, sus oráculos y sus medidas ([§11](#11-cómo-mejora-con-cada-ronda)) |
+| Método | `Method` | Todo lo que decide cómo se prueba, con número de versión: instrucciones, reglas, herramientas, topes y modelo |
+| Lección | `Lesson` | Algo aprendido en una ronda, con la sesión que lo demuestra. Es del método o de un producto, nunca de los dos |
 | Fuga | `Leak` | El probador supo algo que su conocimiento no permite. Invalida la sesión |
 
 **Términos que se evitan.** «Bug» se separa en tipos de hallazgo ([§6](#6-hallazgos)). «Prueba» a secas es ambiguo: se
@@ -118,7 +121,8 @@ encuentran.**
 3. **Preparación.** Misiones, cartas, rondas y chequeo previo: qué se prueba, con quién y cuántas veces.
 4. **Productos.** El catálogo: superficies, arranque aislado y prohibiciones de cada producto.
 5. **Entrega.** Lleva los hallazgos a su repo por `gvsd`, sigue su estado y vuelve a probar lo arreglado (D-8).
-6. **Calibración.** Mide al propio sistema: defectos puestos a propósito, hallazgos aceptados y rechazados, y coste.
+6. **Mejora.** Mide al propio sistema (defectos puestos a propósito, hallazgos aceptados y rechazados, coste) y cambia el
+   método con lo medido ([§11](#11-cómo-mejora-con-cada-ronda)).
 
 **Piezas:** la orden `gvbt`, en Python y solo con la biblioteca estándar, prepara salas, lanza sesiones y guarda rastros;
 unas skills `gvbt-*` guían lo que pide criterio, como escribir misiones o arbitrar (D-11).
@@ -219,8 +223,11 @@ La regla: **aquí se usa y se cuenta; el arreglo es del repo dueño.**
     ni archivos, ni terminal de la máquina, ni código libre en la página.
 14. **Quien cumple un canario, no cuenta:** todas las observaciones de esa sesión se descartan.
 15. **Un éxito se comprueba** en el estado real antes de darlo por bueno.
+16. **Una lección de un producto nunca llega a quien no debe conocerlo:** a `none` solo le llega el método; a `public`, además,
+    lo que ya sea público.
+17. **Toda sesión apunta con qué versión del método se hizo.**
 
-**Escenarios que lo ponen a prueba:**
+**Casos que lo ponen a prueba:**
 
 - *El recién llegado no encuentra el botón, prueba otra ruta y lo consigue.* Es un tropiezo, aunque la misión acabe bien.
 - *El probador dice que un enlace no va, pero pulsó donde no era.* El árbitro no lo reproduce: error del probador.
@@ -252,13 +259,51 @@ Las tareas de cada versión están en el [roadmap](roadmap.md).
 | `0.2` Entregar | Hallazgos por `gvsd`, repetidos, estado y volver a probar lo arreglado | Un hallazgo real va, se arregla y se verifica |
 | `0.3` Terminal | Conductor de terminal dentro de la sala y perfil «Lector» | Dos productos de terminal probados |
 | `0.4` Más perfiles | «Explorador», «Travieso», «Inspector» y «Veterano» | Cada uno encuentra algo que los otros no; el que no, sale |
-| `0.5` Calibrar | Batería de defectos a propósito con su síntoma, aceptados frente a rechazados, coste por hallazgo | Se sabe qué parte se escapa, por perfil y modelo, y si fue por no llegar, no provocarlo o no darse cuenta |
+| `0.5` Calibrar | Batería de defectos a propósito con su síntoma, aceptados frente a rechazados, coste por hallazgo | Se sabe qué parte se escapa, por perfil y modelo, y si fue por no llegar, no provocarlo o no darse cuenta; y un cambio del método ha demostrado que mejora |
 | `0.6` Escritorio | Conductor de escritorio, instaladores y AppImage | Un instalador probado de principio a fin |
 | `0.7` Todos | Catálogo completo y ronda antes de publicar una versión, a petición del repo (D-10) | Cada producto del catálogo tiene su primera ronda |
 | `1.0` Estable | Formatos fijos y documentación de uso | Varias rondas seguidas sin cambiar el método |
 
 La web va primero porque ya hay conductor hecho y el portal no necesita cuentas ni servidor. Los defectos puestos a propósito
 son de los que sus comprobaciones automáticas no ven; si no, se estaría midiendo a ellas.
+
+## 11. Cómo mejora con cada ronda
+
+El beta-tester empieza sencillo y se afina con lo que mide. No se entrena ningún modelo: se afina lo que lo rodea, que es
+mucho. En GUITAR-Bench el mismo modelo pasó del 42,1 % al 72,6 % de los defectos al cambiar solo la herramienta que lo
+manejaba, y con una instrucción genérica, sin casos ni información del producto. Ese 72,6 % es un punto de partida, no un techo,
+pero cuánto suben las reglas y el contexto propios hay que medirlo.
+
+**El ciclo**, en cada ronda:
+
+1. **Medir:** qué se encontró, qué se escapó, falsas alarmas y coste, con la versión del método.
+2. **Explicar cada fallo:** no llegó, no lo provocó, no se dio cuenta, o lo contó mal.
+3. **Proponer un cambio**, uno solo: una regla, un oráculo, una herramienta, un tope u otro modelo.
+4. **Comparar** el método nuevo con el anterior, con los mismos defectos y varias repeticiones: una sola ronda puede ser suerte.
+5. **Quedarse con lo que gana.** Si encuentra más sin más falsas alarmas ni un coste desproporcionado, es la versión nueva; si
+   no, se descarta y se apunta, para no repetirlo.
+
+Una parte de los defectos se reserva y no se mira al ajustar. Si el método mejora en los demás y no en esos, se ha aprendido
+el examen.
+
+**Dos memorias separadas.** Lo que vale para cualquier producto va al método y lo usan todos. Lo que es de un producto
+(zonas frágiles, fallos anteriores, lo que es así a propósito) va a su ficha, y solo lo recibe quien puede conocerlo. Si no, el
+recién llegado dejaría de serlo.
+
+**Escenarios.** Una sesión lleva las reglas generales y las de su escenario, no todas a la vez. De partida:
+
+| Escenario | Se examina | Quién lo mide |
+|---|---|---|
+| Herramientas | Hace lo que dice, errores claros, datos raros | Agente y chequeo previo |
+| Servicios | Estado, cortes, reintentos, varias personas a la vez | Agente y scripts |
+| Juegos | Se entiende, engancha, dificultad, guardar y seguir | Agente; si divierte lo dice una persona |
+| Computación | Memoria, GPU, colas, cancelar a medias | Scripts, con turno en `gvrun` |
+| Velocidad | Arranque, respuesta y empeoramiento entre versiones | Scripts; el agente dice dónde se nota la espera |
+| Transparencia | Dice qué hace, qué guarda, qué envía y qué ha hecho una IA | Agente, comparado con lo que ocurre en la sala |
+| Anonimización | No queda rastro de datos personales ficticios puestos a propósito | Scripts que los buscan; el agente intenta reconocer a la persona |
+
+La lista crece con lo que salga: un escenario son datos, como un perfil. Se añade cuando un producto lo necesita, y lo que se
+puede medir con un script no se le pregunta a un agente.
 
 ## Decisiones
 
@@ -296,3 +341,10 @@ Propuestas en el borrador 2 y aprobadas por la persona el 2026-12-29:
   dos de «Conocedor» y una de reserva. El arbitraje va aparte y se mide.
 - **D-19:** los rastros se borran a los 30 días o al cerrarse su hallazgo, lo que llegue más tarde.
 - **D-20:** de otros proyectos solo se adapta lo que tiene licencia que lo permite, citando el origen en `THIRD-PARTY.md`.
+
+Propuestas el 2026-12-29 a partir de lo que pide la persona (que el beta-tester se vaya afinando, y con escenarios distintos):
+
+- **D-21:** se mejora desde la `0.1`, no desde la `0.5`: cada sesión apunta la versión del método, y un cambio solo se queda si
+  gana al anterior con los mismos defectos ([§11](#11-cómo-mejora-con-cada-ronda)).
+- **D-22:** lo aprendido se separa en método y ficha del producto, y lo segundo no llega a quien no debe conocerlo.
+- **D-23:** hay escenarios, con sus reglas y medidas, además de perfiles. Se añaden según los necesiten los productos.

@@ -11,16 +11,16 @@
 | **Rama** | `claude/bt-2-versiones`, que sale de `version/0.0.0` y vuelve a ella por PR |
 | **Fase / tarea** | `0.0` «Diseño»: BT-2 hecha, versiones repartidas en tareas; queda BT-3 |
 | **Último punto estable** | roadmap con las tareas de la `0.1` a la `1.0`, con el check en verde |
-| **Siguiente paso** | con el visto bueno de la persona, BT-3 (alta en `gvsd`), la retro y el PR de `version/0.0.0` a `main`; después, abrir `version/0.1.0` con BT-4 |
+| **Siguiente paso** | que la persona apruebe D-21 a D-23 (mejora continua y escenarios) y el PR 2 a `version/0.0.0`; después, BT-3 (alta en `gvsd`), la retro y el PR a `main`, y abrir `version/0.1.0` con BT-4 |
 | **Check** | `python3 .claude/gw/scripts/config.py validate`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/handoff.py preflight`: verde |
 
 ## Para la próxima publicación
 
-`version/0.0.0`: el workflow, el DDD y el roadmap. El DDD está aprobado; faltan BT-3, la retro y la confirmación de la persona para ir a `main`.
+`version/0.0.0`: el workflow, el DDD y el roadmap. El DDD está aprobado, salvo D-21 a D-23; faltan BT-3, la retro y la confirmación de la persona para ir a `main`.
 
 ## Hecho (5 últimas)
 
-1. 2026-12-29 — BT-2: versiones repartidas en tareas, y PR 1 fusionado en `version/0.0.0`.
+1. 2026-12-29 — BT-2: versiones repartidas en tareas, mejora continua y escenarios propuestos (D-21 a D-23), y PR 1 fusionado en `version/0.0.0`.
 2. 2026-12-29 — BT-1: DDD aprobado y tarea cerrada.
 3. 2026-12-29 — BT-1: borrador 2 del DDD e investigación de reutilización.
 4. 2026-12-29 — BT-1: respuestas a Q-1…Q-10 como decisiones, y licencias.

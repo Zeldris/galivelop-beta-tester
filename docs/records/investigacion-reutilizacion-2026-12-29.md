@@ -51,7 +51,8 @@ Lo que se copie o traduzca se apunta en [`THIRD-PARTY.md`](../../THIRD-PARTY.md)
 ## Solo la idea
 
 - [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) (MIT): clasificar las pruebas sin modelo.
-- [GUITAR-Bench](https://arxiv.org/html/2611.35635): 95 defectos puestos en 20 webs. El mejor agente encuentra el 72,6 %;
+- [GUITAR-Bench](https://arxiv.org/html/2611.35635): 95 defectos puestos en 20 webs. El mejor agente encuentra el 72,6 % (Claude Code con Opus 5.5 y una
+  instrucción genérica; el mismo modelo con un manejador simple, el 42,1 %);
   con las primeras 100 acciones, el 37,9 %.
 - [GUITestScape](https://arxiv.org/html/2605.29532): separa llegar al defecto, provocarlo y darse cuenta. Lo que más falla
   es darse cuenta: el mejor modelo se queda en el 57,02 %.
