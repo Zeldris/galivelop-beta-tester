@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gvbt"
+dynamic = ["version"]
+description = "Beta tester for the account's products: agents that use them as a person would."
+requires-python = ">=3.10"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+gvbt = "gvbt.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "gvbt.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gvbt = ["locales/*.json"]
