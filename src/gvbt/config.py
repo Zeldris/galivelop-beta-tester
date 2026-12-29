@@ -1,13 +1,11 @@
 """The home folder of gvbt and its configuration file. Reading never creates anything."""
 
-import functools
-import json
 import os
-import stat
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from gvbt import strictjson
 from gvbt.errors import GvbtError
 from gvbt.texts import SUPPORTED
 
@@ -76,7 +74,7 @@ def load(environ: Mapping[str, str] | None = None) -> Config:
     """The effective configuration; GvbtError when the file cannot be trusted as a whole."""
     home = home_folder(environ)
     path = home / FILE_NAME
-    found = _read(path)
+    found = strictjson.read(path)
     values = {key.name: key.default for key in KEYS}
     if found is None:
         return Config(home, path, False, values, frozenset())
@@ -90,51 +88,3 @@ def load(environ: Mapping[str, str] | None = None) -> Config:
             raise GvbtError(check.error, path=path, name=name, **check.values)
         values[name] = value
     return Config(home, path, True, values, frozenset(found))
-
-
-def _read(path: Path) -> dict[str, object] | None:
-    """The object in the file, or None when there is no file."""
-    try:
-        # Looked at before opening: reading a FIFO would wait for someone to write to it.
-        mode = path.stat().st_mode
-        if stat.S_ISDIR(mode):
-            raise GvbtError("error.config_is_folder", path=path)
-        if not stat.S_ISREG(mode):
-            raise GvbtError("error.config_not_file", path=path)
-        data = path.read_bytes()
-    except FileNotFoundError:
-        if path.is_symlink():
-            raise GvbtError("error.config_unreadable", path=path) from None
-        return None
-    except OSError:
-        raise GvbtError("error.config_unreadable", path=path) from None
-    try:
-        text = data.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        raise GvbtError("error.config_not_utf8", path=path) from None
-    try:
-        found = json.loads(
-            text,
-            object_pairs_hook=functools.partial(_unique, path),
-            parse_constant=functools.partial(_reject_constant, path),
-        )
-    except json.JSONDecodeError as error:
-        raise GvbtError("error.config_bad_json", path=path, line=error.lineno, column=error.colno) from None
-    except (ValueError, RecursionError):  # a number too long to convert, or nesting too deep
-        raise GvbtError("error.config_unparsable", path=path) from None
-    if not isinstance(found, dict):
-        raise GvbtError("error.config_not_object", path=path)
-    return found
-
-
-def _unique(path: Path, pairs: list[tuple[str, object]]) -> dict[str, object]:
-    found: dict[str, object] = {}
-    for name, value in pairs:
-        if name in found:
-            raise GvbtError("error.config_repeated_key", path=path, name=repr(name))
-        found[name] = value
-    return found
-
-
-def _reject_constant(path: Path, constant: str) -> None:
-    raise GvbtError("error.config_constant", path=path, value=constant)
