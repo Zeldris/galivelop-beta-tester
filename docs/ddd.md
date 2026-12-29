@@ -94,7 +94,12 @@ Un perfil combina **lo que sabe** con **lo que busca**. Los nombres, en D-3:
 | Veterano | `regular` | `public` | Viene de la versión anterior: actualizar, conservar sus datos, lo que ha cambiado de sitio |
 
 **Rasgos.** A un perfil se le puede poner idioma, tamaño de pantalla, necesidad de accesibilidad, experiencia y paciencia.
-Cambian cómo usa el producto, no lo que sabe de él.
+Cambian cómo usa el producto, no lo que sabe de él. Las repeticiones de una misión se reparten rasgos distintos
+([§6](#6-hallazgos)).
+
+**Qué ve de una pantalla** (D-24). «Recién llegado», «Lector», «Travieso» y «Veterano» reciben solo lo que cabe en la
+ventana, sin el destino de los enlaces, y para ver más bajan con la rueda. «Conocedor», «Explorador» e «Inspector» pueden
+además leer la página entera.
 
 **Cómo trabaja el que no sabe nada:**
 
@@ -146,6 +151,8 @@ claude -p (fuera, con la sesión de la cuenta y sin herramientas propias)
   herramienta que no es de la puerta, la sesión se corta.
 - **El correo de la cuenta le llega siempre,** y no se ha encontrado cómo quitarlo. Se le da una identidad ficticia; la
   puerta rechaza cualquier acción que lleve el correo real, y el rastro se guarda sin él.
+- **La puerta recorta lo que ve** quien solo debe ver la ventana: quita del texto de la página lo que queda fuera y el destino
+  de los enlaces, antes de que le llegue.
 - **La misión pasa un control:** no lleva el nombre del repo ni palabras de la interfaz.
 - **Al acabar se busca cualquier fuga en el rastro.** Una sesión con fuga se guarda como no válida, con el motivo.
 
@@ -154,7 +161,8 @@ reconoce el producto, y se apunta. El conocedor, el explorador y el árbitro sí
 el producto por la misma puerta.
 
 **La sala es siempre una imagen fija:** versión del navegador, idioma, tamaño de pantalla y datos. Sin eso el árbitro no
-puede repetir nada, y SteamOS no deja instalar esas piezas en el sistema. Las sesiones que cambian datos van de una en una, y
+puede repetir nada, y SteamOS no deja instalar esas piezas en el sistema. El tamaño de pantalla sale de los rasgos de la
+sesión, se apunta en ella y el árbitro usa el mismo. Las sesiones que cambian datos van de una en una, y
 la sala se restaura entre ellas.
 
 ### Qué no se programa aquí
@@ -188,8 +196,10 @@ observado va separado de lo interpretado. Como `gvsd` no lleva adjuntos, el text
 apunta aparte y nunca cuenta como defecto.
 
 **Repeticiones.** Una misión del recién llegado se hace al menos tres veces, en salas nuevas: lo que le pasa a uno es una
-anécdota. El informe dice «2 de 3», nunca un porcentaje de usuarios. Las misiones llevan versión, para poder comparar una
-ronda con la siguiente.
+anécdota. Cada repetición lleva su propia experiencia, paciencia y tamaño de pantalla (D-25), porque tres iguales salen
+calcadas. El informe dice «2 de 3», que son personas distintas y nunca un porcentaje de usuarios. Que el fallo se repite en las
+mismas condiciones lo comprueba el árbitro, con los pasos exactos. Las misiones llevan versión y sus tres juegos de rasgos no
+cambian sin cambiarla, para poder comparar una ronda con la siguiente.
 
 ## 7. Mapa con los demás repos
 
@@ -245,7 +255,8 @@ La regla: **aquí se usa y se cuenta; el arreglo es del repo dueño.**
 - **En la máquina, fuera de git:** rastros, capturas, informes y fichas de productos privados.
 - **Por `gvsd`:** los hallazgos, en su repo de datos privado.
 - **Cuánto se guarda:** los rastros, 30 días o hasta que se cierre su hallazgo, lo que llegue más tarde. El vídeo está apagado salvo que se pida. Se
-  prefiere el texto de la pantalla a la captura, que gasta mucho más.
+  prefiere el texto de lo que se ve a la captura: gasta parecido y se puede buscar en él. Lo que gasta mucho más es el texto
+  de la página entera ([experimento](records/experimento-conductor-web-2026-12-29.md)).
 - **Antes de enviar una captura** se mira que no lleve datos privados.
 
 ## 10. Versiones
@@ -339,7 +350,7 @@ Propuestas en el borrador 2 y aprobadas por la persona el 2026-12-29:
 - **D-17:** quien no sabe nada se rinde con los números de [§4](#4-perfiles). Quien conoce el producto tiene 300 acciones por
   sesión: en un estudio, con 100 el mejor agente encontraba cerca de la mitad que con todas.
 - **D-18:** las 10 sesiones de una ronda se reparten así: dos misiones por tres repeticiones de «Recién llegado», un canario,
-  dos de «Conocedor» y una de reserva. El arbitraje va aparte y se mide.
+  dos de «Conocedor» y una de reserva. El arbitraje va aparte y se mide. Las tres repeticiones llevan rasgos distintos (D-25).
 - **D-19:** los rastros se borran a los 30 días o al cerrarse su hallazgo, lo que llegue más tarde.
 - **D-20:** de otros proyectos solo se adapta lo que tiene licencia que lo permite, citando el origen en `THIRD-PARTY.md`.
 
@@ -349,3 +360,10 @@ A partir de lo que pide la persona (que el beta-tester se vaya afinando, y con e
   gana al anterior con los mismos defectos ([§11](#11-cómo-mejora-con-cada-ronda)).
 - **D-22:** lo aprendido se separa en método y ficha del producto, y lo segundo no llega a quien no debe conocerlo.
 - **D-23:** hay escenarios, con sus reglas y medidas, además de perfiles. Se añaden según los necesiten los productos.
+
+Con lo medido en BT-4, aprobadas por la persona el 2026-12-29:
+
+- **D-24:** los perfiles que no conocen el producto ven solo lo que cabe en la ventana, sin el destino de los enlaces; el
+  reparto, en [§4](#4-perfiles). Con la página entera, las tres sesiones pulsaron un enlace del pie sin haber bajado.
+- **D-25:** las tres repeticiones de una misión llevan experiencia, paciencia y tamaño de pantalla distintos. Con los mismos,
+  las tres sesiones hicieron las mismas seis llamadas.
