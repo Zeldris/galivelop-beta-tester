@@ -113,4 +113,11 @@ creada.
 
 ## Reglas del proyecto
 
-<!-- Las rellena el proyecto: lo que nunca se publica, reglas del dominio, accesibilidad, rendimiento, seguridad. -->
+- Un cambio en la sala, la puerta, el lanzador o el árbitro se compara con las invariantes del [DDD, §8](docs/ddd.md), y el
+  hallazgo cita su número. Romper una es grave. (criterio)
+- Todo lo que llega a un probador `none` o `public` (instrucciones, carpeta, variables, mensajes de error de la puerta) se
+  lee buscando pistas: nombre del repo, palabras de la interfaz, rutas. (criterio)
+- Una garantía de aislamiento o un tope lo cumple el programa y tiene un test que intenta saltárselo; una instrucción al
+  agente no basta. (criterio)
+- Ejemplos, tests y datos de prueba usan un producto inventado o uno público, nunca uno privado. (check:
+  `private-check.py` busca los nombres de la lista local; lo demás, criterio)

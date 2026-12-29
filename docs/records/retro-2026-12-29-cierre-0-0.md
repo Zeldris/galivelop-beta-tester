@@ -1,6 +1,8 @@
 # Retro del cierre de la `0.0` «Diseño»
 
-**Estado:** pendiente
+**Estado:** aprobada y aplicada por decisión de la persona (2026-12-29): P1, P2, P3, P5 y P6 (Petición `P-v7chng`)
+
+P4 queda en manos de la persona: se hace en su cliente, no en el repo.
 
 Cubre la sesión del 2026-12-29 (montaje del workflow, DDD, roadmap y alta en `gvsd`), con sus siete subagentes.
 
@@ -83,7 +85,7 @@ Ningún script tiene dos o más leves abiertos: no se propone tarea de barrido.
   anterior: en `claude/bt-3-alta-gvsd` hay una fila con `BT-2`.
 - **Cambio que se pide:** usar el id del nombre de la rama cuando lo lleve, y el último commit si no.
 
-Las dos se enviarían por `gvsd` como una sola Petición.
+Las dos van en la Petición `P-v7chng`, enviada por `gvsd`. Lo que toca al aviso de inicio ya estaba pedido en `P-fgef5a`.
 
 ## Mirado y sin propuesta
 
