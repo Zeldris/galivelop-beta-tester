@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from gvbt import config
+from gvbt import config, strictjson
 from gvbt.errors import GvbtError
 from gvbt.texts import SUPPORTED, Texts
 
@@ -102,42 +102,42 @@ class LoadTest(unittest.TestCase):
     def test_invalid_json(self):
         for content in ("", "{", "{'a': 1}", '{"round_sessions": 1,}'):
             with self.subTest(content=content):
-                self.assert_fails("error.config_bad_json", content)
+                self.assert_fails("error.json_bad", content)
 
     def test_number_too_long_to_convert(self):
-        self.assert_fails("error.config_unparsable", '{"round_sessions": ' + "9" * 10000 + "}")
+        self.assert_fails("error.json_unparsable", '{"round_sessions": ' + "9" * 10000 + "}")
 
     def test_nesting_too_deep(self):
         # Raised by hand: how deep is too deep depends on the version of Python and on the size of the stack.
-        with mock.patch.object(config.json, "loads", side_effect=RecursionError):
+        with mock.patch.object(strictjson.json, "loads", side_effect=RecursionError):
             with self.assertRaises(GvbtError) as caught:
                 self.load("[[]]")
-        self.assertEqual(caught.exception.key, "error.config_unparsable")
+        self.assertEqual(caught.exception.key, "error.json_unparsable")
 
     def test_nan_and_infinity(self):
         for constant in ("NaN", "Infinity", "-Infinity"):
             with self.subTest(constant=constant):
-                self.assert_fails("error.config_constant", f'{{"round_sessions": {constant}}}', value=constant)
+                self.assert_fails("error.json_constant", f'{{"round_sessions": {constant}}}', value=constant)
 
     def test_repeated_key(self):
         content = '{"round_sessions": 1, "round_sessions": 2}'
-        self.assert_fails("error.config_repeated_key", content, name="'round_sessions'")
+        self.assert_fails("error.json_repeated_key", content, name="'round_sessions'")
 
     def test_not_an_object(self):
         for content in ("[]", "1", '"a"', "null"):
             with self.subTest(content=content):
-                self.assert_fails("error.config_not_object", content)
+                self.assert_fails("error.json_not_object", content)
 
     def test_not_utf8(self):
-        self.assert_fails("error.config_not_utf8", '{"tester_model": "ñ"}'.encode("latin-1"))
+        self.assert_fails("error.file_not_utf8", '{"tester_model": "ñ"}'.encode("latin-1"))
 
     def test_a_folder_in_its_place(self):
         self.path.mkdir(parents=True)
-        self.assert_fails("error.config_is_folder")
+        self.assert_fails("error.file_is_folder")
 
     def test_a_file_in_place_of_the_home_folder(self):
         self.home.write_text("")
-        self.assert_fails("error.config_unreadable")
+        self.assert_fails("error.file_unreadable")
 
     @unittest.skipUnless(hasattr(os, "mkfifo"), "needs FIFOs")
     def test_a_fifo_in_its_place(self):
@@ -150,7 +150,7 @@ class LoadTest(unittest.TestCase):
         self.addCleanup(signal.signal, signal.SIGALRM, signal.signal(signal.SIGALRM, late))
         self.addCleanup(signal.alarm, 0)
         signal.alarm(10)
-        self.assert_fails("error.config_not_file")
+        self.assert_fails("error.file_not_regular")
 
     def test_the_languages_of_the_message_are_the_supported_ones(self):
         self.assert_fails("error.config_not_language", '{"language": "fr"}', choices=", ".join(SUPPORTED))
@@ -158,14 +158,14 @@ class LoadTest(unittest.TestCase):
     def test_a_link_to_nothing(self):
         self.home.mkdir()
         self.path.symlink_to(self.home / "missing")
-        self.assert_fails("error.config_unreadable")
+        self.assert_fails("error.file_unreadable")
 
     @unittest.skipIf(not hasattr(os, "geteuid") or os.geteuid() == 0, "needs a user that permissions stop")
     def test_unreadable(self):
         self.home.mkdir()
         self.path.write_text("{}")
         self.path.chmod(0)
-        self.assert_fails("error.config_unreadable")
+        self.assert_fails("error.file_unreadable")
 
 
 if __name__ == "__main__":

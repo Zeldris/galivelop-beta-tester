@@ -24,7 +24,7 @@ cuántos de cinco defectos puestos a propósito aparecen y cuántas falsas alarm
 |---|---|---|
 | BT-4 | Experimento: Playwright MCP en un contenedor sin red en SteamOS, manejado desde fuera por `claude -p`, y su gasto en tokens. Si no sirve, se prueba agent-browser y se cambia D-14 antes de seguir | hecho (2026-12-29) |
 | BT-5 | Esqueleto: paquete y orden `gvbt`, configuración, textos en español e inglés, tests, y el check y el CI que los corren | hecho (2026-12-29) |
-| BT-6 | Formatos JSON con versión: producto, perfil, escenario, método, misión, sesión, rastro, observación, hallazgo y lección | pendiente |
+| BT-6 | Formatos JSON con versión: producto, perfil, escenario, método, misión, sesión, rastro, observación, hallazgo y lección | hecho (2026-12-29) |
 | BT-7 | Sala: imagen fija, copia del producto, datos ficticios, sin salida a la red, restaurar y borrar | pendiente |
 | BT-8 | Puerta: solo las acciones permitidas y con argumentos permitidos, recorte a lo que se ve (D-24), topes, rastro sin datos privados y rechazo del correo de la cuenta | pendiente |
 | BT-9 | Lanzador: `claude -p` limpio, corte si aparece una herramienta de más, tope de gasto y un agente falso para los tests | pendiente |
