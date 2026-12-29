@@ -104,10 +104,15 @@ class LoadTest(unittest.TestCase):
             with self.subTest(content=content):
                 self.assert_fails("error.config_bad_json", content)
 
-    def test_json_that_python_cannot_convert(self):
-        for content in ('{"round_sessions": ' + "9" * 10000 + "}", "[" * 100000):
-            with self.subTest(content=content[:20]):
-                self.assert_fails("error.config_unparsable", content)
+    def test_number_too_long_to_convert(self):
+        self.assert_fails("error.config_unparsable", '{"round_sessions": ' + "9" * 10000 + "}")
+
+    def test_nesting_too_deep(self):
+        # Raised by hand: how deep is too deep depends on the version of Python and on the size of the stack.
+        with mock.patch.object(config.json, "loads", side_effect=RecursionError):
+            with self.assertRaises(GvbtError) as caught:
+                self.load("[[]]")
+        self.assertEqual(caught.exception.key, "error.config_unparsable")
 
     def test_nan_and_infinity(self):
         for constant in ("NaN", "Infinity", "-Infinity"):

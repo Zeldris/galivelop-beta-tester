@@ -10,7 +10,7 @@
 |---|---|
 | **Rama** | `claude/bt-5-esqueleto`, que sale de `version/0.1.0` y vuelve a ella por PR |
 | **Fase / tarea** | `0.1` «Primera ronda»: BT-5 hecha y revisada; falta fusionar su PR en `version/0.1.0` |
-| **Último punto estable** | BT-5: orden `gvbt config`, configuración estricta, textos es/en, 48 tests y prueba de instalación en el CI (Python 3.10 y última) |
+| **Último punto estable** | BT-5: orden `gvbt config`, configuración estricta, textos es/en, 49 tests y prueba de instalación en el CI (Python 3.10 y última) |
 | **Siguiente paso** | Con el PR de BT-5 fusionado, BT-6 en rama nueva `claude/bt-6-formatos` desde `version/0.1.0`: formatos JSON con versión ([roadmap](roadmap.md)) |
 | **Check** | `python3 .claude/gw/scripts/config.py validate`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/handoff.py preflight`, `PYTHONPATH=src python3 -B -W error -m unittest discover -s tests -t .`: verde |
 
