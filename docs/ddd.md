@@ -131,6 +131,7 @@ encuentran.**
 
 **Piezas:** la orden `gvbt`, en Python y solo con la biblioteca estándar, prepara salas, lanza sesiones y guarda rastros;
 unas skills `gvbt-*` guían lo que pide criterio, como escribir misiones o arbitrar (D-11).
+Lo que lleva cada archivo está en [formatos](formatos.md).
 
 ### Cómo se garantiza que no sabe nada
 
