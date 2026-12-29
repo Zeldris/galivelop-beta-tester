@@ -1,7 +1,7 @@
 # DDD: galivelop-beta-tester
 
-> **Estado:** borrador 2, 2026-12-29, a la espera de aprobación. Recoge las respuestas de la persona (D-3 a D-12) y lo que
-> se puede reutilizar (D-13 a D-20, propuestas). Se basa en dos investigaciones:
+> **Estado:** aprobado por la persona el 2026-12-29. Un cambio de diseño se apunta en [Decisiones](#decisiones). Se basa en
+> dos investigaciones:
 > [métodos](records/investigacion-metodos-2026-12-29.md) y
 > [reutilización](records/investigacion-reutilizacion-2026-12-29.md).
 
@@ -243,7 +243,7 @@ La regla: **aquí se usa y se cuenta; el arreglo es del repo dueño.**
 
 ## 10. Versiones
 
-Propuesta de orden; el reparto en tareas (BT-2) se hace con la persona cuando el DDD esté aprobado.
+Las tareas de cada versión están en el [roadmap](roadmap.md).
 
 | Versión | Qué | Se cierra cuando |
 |---|---|---|
@@ -284,7 +284,7 @@ son de los que sus comprobaciones automáticas no ven; si no, se estaría midien
   rastros los garantiza el programa.
 - **D-12 (persona, 2026-12-29):** licencia MIT para el código y CC BY-NC-SA 4.0 para el contenido.
 
-Propuestas del borrador 2, a la espera de la persona:
+Propuestas en el borrador 2 y aprobadas por la persona el 2026-12-29:
 
 - **D-13:** la sala es un contenedor `podman` sin root y sin salida a la red. El agente se queda fuera y solo tiene la puerta.
 - **D-14:** el conductor web es Playwright MCP, sin las acciones que ejecutan código. No se escribe uno propio.

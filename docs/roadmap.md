@@ -10,6 +10,6 @@ Sin código y sin publicar.
 
 | Id | Tarea | Estado |
 |---|---|---|
-| BT-1 | Workflow y DDD: investigación de métodos, borradores, respuestas de la persona y versión final | en curso |
+| BT-1 | Workflow y DDD: investigación de métodos, borradores, respuestas de la persona y versión final | hecho (2026-12-29) |
 | BT-2 | Reparto del DDD en versiones y tareas | pendiente |
 | BT-3 | Alta del repo en `gvsd` y aviso a los repos | pendiente |

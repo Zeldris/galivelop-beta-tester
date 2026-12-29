@@ -27,6 +27,24 @@ mantiene al día (skill `domain-modeling`). El flujo nunca sobrescribe este arch
 
 ## Términos del proyecto
 
-Los define el [DDD, §2](docs/ddd.md#2-lenguaje-del-dominio) mientras sea un borrador; pasan aquí cuando se apruebe.
+Vienen del [DDD, §2](docs/ddd.md#2-lenguaje-del-dominio), que manda si algo no coincide.
 
-<!-- **Término**: definición, y dónde vive en el código. -->
+- **Producto** (`Product`): Lo que se prueba: repo, versión, superficies, cómo se arranca y qué no se puede tocar.
+- **Superficie** (`Surface`): Por dónde lo toca el usuario: `web`, `terminal`, `desktop`, `library`, `docs`.
+- **Perfil** (`Profile`): Quién prueba: cuánto sabe, qué busca y qué herramientas tiene.
+- **Conocimiento** (`Knowledge`): Lo que el perfil sabe al empezar: `none`, `public` o `full`.
+- **Misión** (`Mission`): Lo que un usuario querría conseguir, sin pistas de cómo.
+- **Carta** (`Charter`): Lo que explora quien conoce el producto: «explora X con Y para descubrir Z».
+- **Ronda** (`Round`): Varias sesiones sobre un producto y una versión, con un presupuesto.
+- **Sesión** (`Session`): Un perfil con una misión o carta, de principio a fin.
+- **Sala** (`Room`): El contenedor desechable de la sesión: el producto, su conductor, datos ficticios y sin salida a la red.
+- **Puerta** (`Gate`): Lo único que comunica al probador con la sala: deja pasar las acciones permitidas, las cuenta y las apunta.
+- **Conductor** (`Driver`): Lo que deja usar una superficie: navegador, terminal, escritorio.
+- **Rastro** (`Trace`): Lo que pasó, paso a paso: lo que se esperaba, la acción, la respuesta, los errores de consola y de red, y capturas.
+- **Observación** (`Observation`): Lo que el probador cuenta: qué esperaba, qué pasó, en qué paso.
+- **Oráculo** (`Oracle`): Con qué choca lo que pasó: lo prometido, otra parte del producto, una norma… Sin oráculo no hay hallazgo.
+- **Hallazgo** (`Finding`): Una observación que el árbitro ha comprobado.
+- **Resultado** (`Outcome`): Cómo acabó la misión: `completed`, `struggled`, `failed` o `blocked` (falló la sala, no el producto).
+- **Chequeo previo** (`Precheck`): Comprobaciones automáticas antes de la ronda, sin gastar en agentes.
+- **Canario** (`Canary`): Misión imposible a propósito: quien dice haberla cumplido se lo ha inventado.
+- **Fuga** (`Leak`): El probador supo algo que su conocimiento no permite. Invalida la sesión.
