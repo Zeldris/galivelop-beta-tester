@@ -1,5 +1,6 @@
 """Declarative types for the documents. `check` raises on the first error, saying the file and the place."""
 
+import json
 import math
 import re
 from collections.abc import Callable, Mapping
@@ -9,16 +10,28 @@ from datetime import datetime
 from gvbt.errors import GvbtError
 
 ID_MAX = 64
+SHOWN_MAX = 40
 _ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 _MOMENT = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", re.ASCII)
 # Valid as a JSON escape, but it cannot be written as UTF-8.
 _SURROGATE = re.compile("[\ud800-\udfff]")
 
 
+def shown(value: object) -> str:
+    """A found value as JSON writes it, cut short, for a message. It never fails."""
+    try:
+        text = json.dumps(value, ensure_ascii=False)
+    except (ValueError, TypeError, RecursionError):  # a number too long to convert, a cycle or not JSON
+        return "…"
+    text = text.encode("utf-8", "backslashreplace").decode("utf-8")
+    return text if len(text) <= SHOWN_MAX else text[:SHOWN_MAX] + "…"
+
+
 def join(at: str, name: object) -> str:
     """The place of the field `name` of the object at `at`."""
-    shown = name if isinstance(name, str) and re.fullmatch(r"[\w-]+", name, re.ASCII) else repr(name)
-    return f"{at}.{shown}" if at else shown
+    plain = isinstance(name, str) and len(name) <= SHOWN_MAX and re.fullmatch(r"[\w-]+", name, re.ASCII)
+    part = name if plain else shown(name)
+    return f"{at}.{part}" if at else part
 
 
 def fail(key: str, path: object, at: str, **values: object) -> None:
@@ -55,6 +68,7 @@ class Choice:
 class ListOf:
     item: object
     non_empty: bool = False
+    unique: bool = False  # only for scalar items
 
     def check(self, value: object, path: object, at: str) -> None:
         if not isinstance(value, list):
@@ -63,6 +77,8 @@ class ListOf:
             fail("error.value_empty_list", path, at)
         for index, item in enumerate(value):
             self.item.check(item, path, f"{at}[{index}]")
+            if self.unique and item in value[:index]:
+                fail("error.rule_repeated", path, f"{at}[{index}]")
 
 
 @dataclass(frozen=True)
@@ -85,7 +101,9 @@ class Obj:
                     fail("error.field_missing", path, join(at, name))
                 continue
             if value[name] is None:
-                fail("error.value_null", path, join(at, name))
+                # Only an optional field can be left out instead.
+                key = "error.value_null_required" if name in self.required else "error.value_null"
+                fail(key, path, join(at, name))
             kind.check(value[name], path, join(at, name))
 
 

@@ -67,8 +67,6 @@
   "error.rule_not_both": "{path}: {at}: {first} y {second} no pueden ir juntos",
   "error.rule_none_view": "{path}: {at} debe ser window cuando knowledge es none",
   "error.rule_based_on_older": "{path}: {at} debe ser menor que version",
-  "error.rule_tool_blocked": "{path}: {at} debe ser blocked cuando ended_by es tool",
-  "error.rule_check_failed": "{path}: {at} no puede dar por conseguida la sesión cuando state_check es failed",
   "error.rule_ended_first": "{path}: {at} no puede ser anterior a started",
   "error.rule_steps_order": "{path}: {at}: los pasos van en orden y sin repetir",
   "error.rule_times": "{path}: {at} no puede ser mayor que of",
@@ -78,5 +76,15 @@
   "error.rule_trial_newer": "{path}: {at} debe ser mayor que method",
   "error.trace_no_header": "{path} no tiene la línea de cabecera completa",
   "error.trace_blank_line": "{path}: hay una línea en blanco",
-  "error.trace_step_order": "{path}: {at} debe ser {expected}: los pasos van sin saltos"
+  "error.trace_step_order": "{path}: {at} debe ser {expected}: los pasos van sin saltos",
+  "error.json_too_deep": "{path}: tiene más de {limit} niveles anidados",
+  "error.json_unwritable": "{path} no se puede escribir en JSON: hay un número demasiado largo",
+  "error.value_null_required": "{path}: {at} no puede ser null",
+  "error.rule_empty_with": "{path}: con {field} = {value}, {at} no puede estar vacía",
+  "error.rule_ended_blocked": "{path}: {at} debe ser blocked cuando ended_by es blocked",
+  "error.rule_extra_tool": "{path}: {at} debe ser extra_tool cuando blocked.by es extra_tool",
+  "error.rule_not_checked": "{path}: en una mission, {at} solo puede dar por conseguida la sesión con state_check = passed",
+  "error.rule_no_check": "{path}: {at} debe ser none cuando kind es {kind}",
+  "error.rule_canary_outcome": "{path}: {at} debe ser failed o blocked cuando kind es canary",
+  "error.rule_canary_claimed": "{path}: en un canary con claimed = {value} hace falta {at}"
 }

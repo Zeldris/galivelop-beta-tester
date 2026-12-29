@@ -67,8 +67,6 @@
   "error.rule_not_both": "{path}: {at}: {first} and {second} cannot go together",
   "error.rule_none_view": "{path}: {at} must be window when knowledge is none",
   "error.rule_based_on_older": "{path}: {at} must be lower than version",
-  "error.rule_tool_blocked": "{path}: {at} must be blocked when ended_by is tool",
-  "error.rule_check_failed": "{path}: {at} cannot call the session achieved when state_check is failed",
   "error.rule_ended_first": "{path}: {at} cannot be earlier than started",
   "error.rule_steps_order": "{path}: {at}: the steps go in order and are not repeated",
   "error.rule_times": "{path}: {at} cannot be greater than of",
@@ -78,5 +76,15 @@
   "error.rule_trial_newer": "{path}: {at} must be greater than method",
   "error.trace_no_header": "{path} has no complete header line",
   "error.trace_blank_line": "{path}: there is a blank line",
-  "error.trace_step_order": "{path}: {at} must be {expected}: the steps have no gaps"
+  "error.trace_step_order": "{path}: {at} must be {expected}: the steps have no gaps",
+  "error.json_too_deep": "{path}: it has more than {limit} nested levels",
+  "error.json_unwritable": "{path} cannot be written as JSON: a number is too long",
+  "error.value_null_required": "{path}: {at} cannot be null",
+  "error.rule_empty_with": "{path}: with {field} = {value}, {at} cannot be empty",
+  "error.rule_ended_blocked": "{path}: {at} must be blocked when ended_by is blocked",
+  "error.rule_extra_tool": "{path}: {at} must be extra_tool when blocked.by is extra_tool",
+  "error.rule_not_checked": "{path}: in a mission, {at} can only call the session achieved with state_check = passed",
+  "error.rule_no_check": "{path}: {at} must be none when kind is {kind}",
+  "error.rule_canary_outcome": "{path}: {at} must be failed or blocked when kind is canary",
+  "error.rule_canary_claimed": "{path}: in a canary with claimed = {value}, {at} is needed"
 }

@@ -76,7 +76,7 @@ class SchemaTest(unittest.TestCase):
             with self.subTest(kind=kind):
                 self.assert_fails(kind, value, "error.value_surrogate")
         self.assert_fails(schema.ANY_OBJECT, {"a": [value]}, "error.value_surrogate", "x.a[0]")
-        self.assert_fails(schema.ANY_OBJECT, {value: 1}, "error.value_surrogate", "x.'a\\ud800'")
+        self.assert_fails(schema.ANY_OBJECT, {value: 1}, "error.value_surrogate", 'x."a\\ud800"')
         schema.TEXT.check(json.loads('"\\ud83d\\ude00"'), "f.json", "x")
 
     def test_lists(self):
@@ -94,15 +94,28 @@ class SchemaTest(unittest.TestCase):
             ([], "error.value_object", "x"),
             ({}, "error.field_missing", "x.a"),
             ({"a": [], "d": 1}, "error.field_unknown", "x.d"),
-            ({"a": [], "d d": 1}, "error.field_unknown", "x.'d d'"),
+            ({"a": [], "d d": 1}, "error.field_unknown", 'x."d d"'),
             ({"a": [], 1: 1}, "error.field_unknown", "x.1"),
             ({"a": [], "c": None}, "error.value_null", "x.c"),
-            ({"a": None}, "error.value_null", "x.a"),
+            ({"a": None}, "error.value_null_required", "x.a"),
             ({"a": [{"b": ""}]}, "error.value_text", "x.a[0].b"),
         ]
         for value, key, at in cases:
             with self.subTest(value=value):
                 self.assert_fails(kind, value, key, at)
+
+    def test_unique_items(self):
+        kind = schema.ListOf(schema.ID, unique=True)
+        kind.check(["a", "b"], "f.json", "x")
+        self.assert_fails(kind, ["a", "b", "a"], "error.rule_repeated", "x[2]")
+
+    def test_shown(self):
+        cases = [(None, "null"), (True, "true"), ("é", '"é"'), ([1], "[1]"), (10**5000, "…"), ({1}, "…")]
+        for value, expected in cases:
+            self.assertEqual(schema.shown(value), expected)
+        self.assertEqual(schema.shown("a" * 100), '"' + "a" * 39 + "…")
+        self.assertEqual(schema.join("x", "a" * 100), 'x."' + "a" * 39 + "…")
+        self.assertEqual(schema.join("x", 10**5000), "x.…")
 
     def test_any_object(self):
         schema.ANY_OBJECT.check({"a": [None, True, 1.5, "", {}]}, "f.json", "x")
