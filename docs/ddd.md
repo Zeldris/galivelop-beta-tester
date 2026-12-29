@@ -1,6 +1,6 @@
 # DDD: galivelop-beta-tester
 
-> **Estado:** aprobado por la persona el 2026-12-29; D-21 a D-23, con [§11](#11-cómo-mejora-con-cada-ronda), están propuestas y sin aprobar. Un cambio de diseño se apunta en [Decisiones](#decisiones). Se basa en
+> **Estado:** aprobado por la persona el 2026-12-29. Un cambio de diseño se apunta en [Decisiones](#decisiones). Se basa en
 > dos investigaciones:
 > [métodos](records/investigacion-metodos-2026-12-29.md) y
 > [reutilización](records/investigacion-reutilizacion-2026-12-29.md).
@@ -342,7 +342,7 @@ Propuestas en el borrador 2 y aprobadas por la persona el 2026-12-29:
 - **D-19:** los rastros se borran a los 30 días o al cerrarse su hallazgo, lo que llegue más tarde.
 - **D-20:** de otros proyectos solo se adapta lo que tiene licencia que lo permite, citando el origen en `THIRD-PARTY.md`.
 
-Propuestas el 2026-12-29 a partir de lo que pide la persona (que el beta-tester se vaya afinando, y con escenarios distintos):
+A partir de lo que pide la persona (que el beta-tester se vaya afinando, y con escenarios distintos), aprobadas el 2026-12-29:
 
 - **D-21:** se mejora desde la `0.1`, no desde la `0.5`: cada sesión apunta la versión del método, y un cambio solo se queda si
   gana al anterior con los mismos defectos ([§11](#11-cómo-mejora-con-cada-ronda)).
