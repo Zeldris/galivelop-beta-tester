@@ -13,7 +13,9 @@ las crea una vez; desde entonces son del proyecto.
 
 ## Costes conocidos
 
-<!-- Lo que se ha visto que cuesta mucho en este proyecto (archivos grandes leídos enteros, salidas largas...). -->
+- Un `Explore` sin `model` hereda el de la sesión: ponlo siempre, `sonnet` para inventarios y lecturas, y pide la lista
+  completa con rutas. En la `0.0`, dos con Opus gastaron 1.580.754 tokens de entrada; uno parecido con Sonnet, 504.279.
+- `docs/ddd.md` se lee por su sección y una vez: en la `0.0` se tocó 21 veces y arrastró 95.886 tokens.
 
 ## Ajustes en vigor
 
@@ -21,4 +23,5 @@ las crea una vez; desde entonces son del proyecto.
 
 ## Referencias medidas
 
-<!-- Cifras medidas con las que comparar: fecha, sesión, contexto medio, llamadas, total. -->
+- 2026-12-29, `0.0` entera (`measure.py --since 94b0b85`): 60 llamadas, contexto medio 107.341, entrada 6.440.477, dos
+  compactaciones; sus 7 subagentes, 46 llamadas y entrada 3.769.532. Unos 12,50 $ de referencia.
