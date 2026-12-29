@@ -13,7 +13,7 @@ Sin código y sin publicar.
 |---|---|---|
 | BT-1 | Workflow y DDD: investigación de métodos, borradores, respuestas de la persona y versión final | hecho (2026-12-29) |
 | BT-2 | Reparto del DDD en versiones y tareas | hecho (2026-12-29) |
-| BT-3 | Alta del repo en `gvsd` y aviso a los repos | pendiente |
+| BT-3 | Alta del repo en `gvsd` (`gvbt`) y aviso a los dos primeros productos; a los demás, antes de su primera ronda | hecho (2026-12-29) |
 
 ## `0.1` «Primera ronda»
 
