@@ -50,3 +50,5 @@
 {"agent":"gw-reviewer","branch":"claude/bt-6-formatos","cacheRead":407260,"cacheWrite":117360,"date":"2026-12-29","input":14,"model":"claude-opus-5-6","output":22504,"recorded":"2026-12-29T19:52:34Z","refs":["BT-6"],"session":"53095b87"}
 {"agent":"gw-worker","branch":"claude/bt-6-formatos","cacheRead":0,"cacheWrite":100999,"date":"2026-12-29","input":4,"model":"claude-sonnet-5-6","output":287,"recorded":"2026-12-29T19:52:34Z","refs":["BT-6"],"session":"53095b87"}
 {"agent":"main","branch":"claude/bt-6-formatos","cacheRead":426990,"cacheWrite":22092,"date":"2026-12-29","input":6,"model":"claude-opus-5-6","output":5484,"recorded":"2026-12-29T19:52:34Z","refs":["BT-6"],"session":"53095b87"}
+{"agent":"gw-worker","branch":"claude/bt-6-formatos","cacheRead":1003726,"cacheWrite":42183,"date":"2026-12-29","input":16,"model":"claude-sonnet-5-6","output":25484,"recorded":"2026-12-29T19:57:51Z","refs":["BT-6"],"session":"53095b87"}
+{"agent":"main","branch":"claude/bt-6-formatos","cacheRead":962962,"cacheWrite":78860,"date":"2026-12-29","input":22,"model":"claude-opus-5-6","output":9872,"recorded":"2026-12-29T19:57:51Z","refs":["BT-6"],"session":"53095b87"}

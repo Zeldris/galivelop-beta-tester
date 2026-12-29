@@ -8,10 +8,10 @@
 
 | Campo | Valor |
 |---|---|
-| **Rama** | `claude/bt-6-formatos`, que sale de `version/0.1.0` y vuelve a ella por PR |
-| **Fase / tarea** | `0.1` «Primera ronda»: BT-6 cerrada, sigue BT-7. Presupuesto de compactaciones: 1 |
-| **Último punto estable** | BT-6 revisada y en verde: los diez formatos de [formatos](formatos.md), con `src/gvbt/formats.py` |
-| **Siguiente paso** | Fusionar el PR de BT-6 en `version/0.1.0` con el CI en verde; luego BT-7, la sala, en una rama nueva `claude/bt-7-sala` que salga de ella |
+| **Rama** | `claude/bt-7-sala`, que sale de `version/0.1.0` y vuelve a ella por PR |
+| **Fase / tarea** | `0.1` «Primera ronda»: BT-7 sin empezar. Presupuesto de compactaciones: 1 |
+| **Último punto estable** | BT-6 fusionada en `version/0.1.0` (PR 8): los diez formatos de [formatos](formatos.md), con `src/gvbt/formats.py` |
+| **Siguiente paso** | BT-7, la sala: leer lo que dicen de ella el [DDD](ddd.md) y el [experimento del conductor web](records/experimento-conductor-web-2026-12-29.md), y decidir cómo se parte en pasos |
 | **Check** | `python3 .claude/gw/scripts/config.py validate`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/handoff.py preflight`, `PYTHONPATH=src python3 -B -W error -m unittest discover -s tests -t .`: verde |
 
 ## Para la próxima publicación
