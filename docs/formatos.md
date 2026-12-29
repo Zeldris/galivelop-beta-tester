@@ -8,24 +8,25 @@ ser válido, y cada campo del código tiene que estar en su tabla y al revés.
 
 - JSON en UTF-8, un objeto por archivo. El rastro es la excepción: una línea por paso, para que un corte no lo pierda.
 - **Estricto:** una clave desconocida, repetida o que falta es un error que dice el archivo y el sitio (`traits[1].viewport.width`).
-- Un campo opcional que no se usa **no se escribe**: `null` no vale nunca.
+- Un campo opcional que no se usa **no se escribe**: `null` no vale nunca, salvo dentro de `action.arguments`.
+- 64 niveles anidados como mucho, contando el objeto de fuera.
 - `format` dice qué es, y `format_version`, con qué versión del formato se escribió. Hoy todas son la `1`. Cualquier cambio de un
   formato sube su versión; una que `gvbt` no conoce se rechaza, no se interpreta a medias.
 - `version`, en cambio, es la del contenido: sube cuando cambia lo que dice el archivo, y así dos rondas se pueden comparar.
 
 | Tipo | Qué admite |
 |---|---|
-| texto | No vacío, y no solo espacios |
+| texto | No vacío, y no solo espacios. Sin sustitutos UTF-16 sueltos, que no se pueden escribir en UTF-8: quien guarda lo que dice un producto lo limpia antes |
 | id | Minúsculas sin tilde, cifras y guiones sueltos entre medias; 64 caracteres como mucho. Sirve de nombre de archivo |
 | entero | 1 o más. `true` no es un número |
 | cuenta | Entero, 0 o más |
 | dinero | Número finito, 0 o más, en dólares a precio de lista |
 | momento | UTC con segundos: `2026-12-29T19:00:00Z`. Tiene que existir |
-| ruta | Relativa, con `/`, sin `..`, `.`, tramos vacíos ni `\` |
+| ruta | Relativa, con `/`, sin `..`, `.`, tramos vacíos, `\` ni NUL |
 | orden | Lista no vacía de textos: el programa y sus argumentos, sin shell |
 | referencia | `{"id", "version"}`: id y entero |
 | nombres | Un texto por cada idioma de `gvbt`: `{"es", "en"}` |
-| lista de… | Puede estar vacía salvo que se diga otra cosa |
+| lista de… | Puede estar vacía salvo que se diga otra cosa. Una lista de ids no los repite |
 
 «Sí» en la columna «Obl.» es obligatorio; en un campo de dentro de otro, cuando ese otro está. Cada formato lleva además `format` y `format_version`, siempre obligatorios.
 
@@ -82,6 +83,7 @@ ser válido, y cada campo del código tiene que estar en su tabla y al revés.
 | `seeks` | texto | Sí | Qué busca |
 | `instructions` | lista no vacía de textos | Sí | Cómo se comporta |
 | `max_actions` | entero | Sí | D-17 |
+| `denied_actions` | lista no vacía de textos | No | Las del método que a este perfil no se le dejan, sin repetir |
 | `gives_up` | objeto | No | Cuándo se rinde antes de ese tope |
 | `gives_up.strategies` | entero | Sí | Estrategias agotadas |
 | `gives_up.idle_actions` | entero | Sí | Acciones seguidas sin nada nuevo |
@@ -101,6 +103,7 @@ ser válido, y cada campo del código tiene que estar en su tabla y al revés.
   "seeks": "Si entiende qué es y consigue su misión sin ayuda",
   "instructions": ["Antes de cada acción, di qué esperas que pase"],
   "max_actions": 15,
+  "denied_actions": ["browser_navigate"],
   "gives_up": {"strategies": 3, "idle_actions": 2, "same_result": 2}
 }
 ```
@@ -148,7 +151,7 @@ nombrarlo; un número descartado no se reutiliza.
 | `change` | texto | No | El único cambio respecto a ella (D-21) |
 | `tester_rules` | lista no vacía de textos | Sí | |
 | `arbiter_rules` | lista no vacía de textos | Sí | |
-| `tools` | lista no vacía | Sí | Las acciones que deja pasar la puerta |
+| `tools` | lista no vacía | Sí | Las acciones que deja pasar la puerta, menos las que niegue el perfil |
 | `tools[].surface` | superficie | Sí | No se repite |
 | `tools[].actions` | lista no vacía de textos | Sí | Nombres del conductor, sin repetir |
 | `limits` | objeto | Sí | Topes de una sesión |
@@ -201,7 +204,7 @@ Si la persona fija un tope o un modelo en su `config.json`, gana al del método.
 
 **Reglas:** una `mission` lleva `success`, y una `charter` o un `canary` no. `success` lleva `command` o `answer`, uno solo.
 
-**Rasgos**, los mismos campos aquí y en la sesión:
+**Rasgos**, los mismos campos aquí y en la sesión. El idioma y la accesibilidad llegan con BT-27, en otra versión del formato:
 
 | Campo | Tipo | Obl. |
 |---|---|---|
@@ -244,6 +247,7 @@ Si la persona fija un tope o un modelo en su `config.json`, gana al del método.
 | `product.version` | texto | Sí | La exacta: etiqueta o commit |
 | `profile` | referencia | Sí | |
 | `mission` | referencia | Sí | |
+| `kind` | `mission`, `charter`, `canary` | Sí | El de la misión |
 | `scenario` | referencia | No | |
 | `method` | entero | Sí | Versión del método (DDD §8) |
 | `repetition` | entero | Sí | Qué repetición de la misión es |
@@ -254,12 +258,12 @@ Si la persona fija un tope o un modelo en su `config.json`, gana al del método.
 | `limits.usd` | dinero | Sí | |
 | `room` | texto | Sí | La imagen de la sala, por su huella |
 | `started`, `ended` | momento | Sí | |
-| `ended_by` | `finished`, `gave_up`, `minutes`, `actions`, `usd`, `tool` | Sí | Quién la paró: el probador, un tope o un fallo de la herramienta |
+| `ended_by` | `finished`, `gave_up`, `minutes`, `actions`, `usd`, `blocked` | Sí | Quién la paró: el probador, un tope o lo que diga `blocked` |
 | `claimed` | `completed`, `struggled`, `failed` | No | Lo que dice el probador |
 | `state_check` | `passed`, `failed`, `none` | Sí | Lo que dice el estado real; `none`, si no se comprobó |
 | `outcome` | `completed`, `struggled`, `failed`, `blocked` | Sí | El resultado que cuenta |
-| `blocked` | objeto | No | Qué se rompió |
-| `blocked.by` | `room`, `driver`, `gate`, `usage_limit` | Sí | |
+| `blocked` | objeto | No | Lo que impidió terminarla y no es del producto |
+| `blocked.by` | `room`, `driver`, `gate`, `agent`, `usage_limit`, `extra_tool`, `person` | Sí | `agent` es el proceso del probador; `person`, que alguien la paró |
 | `blocked.detail` | texto | Sí | |
 | `recognized` | texto | No | Lo que dijo si reconoció el producto |
 | `usage` | objeto | Sí | |
@@ -269,8 +273,14 @@ Si la persona fija un tope o un modelo en su `config.json`, gana al del método.
 | `invalid.reason` | `leak`, `canary`, `extra_tool` | Sí | Fuga, canario cumplido o herramienta de más |
 | `invalid.detail` | texto | Sí | |
 
-**Reglas:** `blocked` está si y solo si `outcome` es `blocked`, y `ended_by: tool` implica ese resultado. Con `state_check: failed`, `outcome` no
-puede ser `completed` ni `struggled`: las dos dicen que lo consiguió. `ended` no es anterior a `started`.
+**Reglas:**
+
+- `blocked` está si y solo si `outcome` es `blocked`. Con `ended_by: blocked`, `outcome` es `blocked`.
+- Con `blocked.by: extra_tool`, `invalid.reason` es `extra_tool`.
+- En una `mission`, `outcome` solo es `completed` o `struggled` con `state_check: passed`: las dos dicen que lo consiguió.
+- En una `charter` o un `canary`, `state_check` es `none`.
+- En un `canary`, `outcome` es `failed` o `blocked`, y si `claimed` es `completed` o `struggled`, hay `invalid`.
+- `ended` no es anterior a `started`.
 
 ```json
 {
@@ -281,6 +291,7 @@ puede ser `completed` ni `struggled`: las dos dicen que lo consiguió. `ended` n
   "product": {"id": "demo-web", "version": "v1.2.0"},
   "profile": {"id": "newcomer", "version": 1},
   "mission": {"id": "find-opening-hours", "version": 1},
+  "kind": "mission",
   "scenario": {"id": "tools", "version": 1},
   "method": 2,
   "repetition": 1,
@@ -304,7 +315,7 @@ puede ser `completed` ni `struggled`: las dos dicen que lo consiguió. `ended` n
 ## Rastro
 
 `trace`. JSON por líneas: la primera es la cabecera y cada una de las demás, un paso. Se escribe línea a línea; si la última
-no acaba en salto de línea, la sesión se cortó mientras la escribía: se ignora y se avisa.
+no acaba en salto de línea, la sesión se cortó mientras la escribía: se ignora y se avisa. Solo lo puede leer su dueño.
 
 | Campo de la cabecera | Tipo | Obl. | Qué es |
 |---|---|---|---|
@@ -390,7 +401,7 @@ no acaba en salto de línea, la sesión se cortó mientras la escribía: se igno
 | `testers` | objeto | No | Quién lo vio |
 | `testers.observations` | lista no vacía de ids | Sí | |
 | `testers.profiles` | lista no vacía de ids | Sí | |
-| `testers.model` | texto | Sí | |
+| `testers.models` | lista no vacía de textos | Sí | Sin repetir |
 | `testers.seen` | veces | Sí | Sesiones en las que salió |
 | `precheck` | texto | No | La comprobación automática que lo encontró |
 | `arbitration` | objeto | No | |
@@ -413,8 +424,8 @@ no acaba en salto de línea, la sesión se cortó mientras la escribía: se igno
 - En `confirmed`, `sent`, `accepted`, `fixed`, `verified` y `reopened`: hay `oracle`, `arbitration` con al menos una vez reproducido y `evidence` no
   vacía. En `unreproduced`: hay `arbitration`, con cero veces.
 - En esos seis estados hay `severity`, salvo en una `idea`, que no la lleva en ningún estado.
-- `reason` está si y solo si el estado es `dismissed`, y `duplicate_of`, si y solo si es `duplicate`. Ninguno es repetido de sí
-  mismo.
+- `reason` está si y solo si el estado es `dismissed`, y `duplicate_of`, si y solo si es `duplicate`. El propio `id`
+  no vale en `duplicate_of` ni en `maybe_same_as`.
 
 ```json
 {
@@ -436,7 +447,7 @@ no acaba en salto de línea, la sesión se cortó mientras la escribía: se igno
   "testers": {
     "observations": ["r1-find-opening-hours-1-o1"],
     "profiles": ["newcomer"],
-    "model": "sonnet",
+    "models": ["sonnet"],
     "seen": {"times": 2, "of": 3}
   },
   "precheck": "Error 404 en /hours.json",
